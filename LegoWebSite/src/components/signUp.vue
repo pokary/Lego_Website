@@ -1,25 +1,24 @@
 <script setup>
 import { ref } from 'vue'
 import { insiders } from '../store'
-const message = ref('Hello !')
-const errorMessage = ref('')
+const message = ref('')
 
 function handleSubmit() {
 
-  errorMessage.value = ''
+  message.value = ''
 
   if (!email.value || !password.value) {
-    errorMessage.value = 'Veuillez remplir tous les champs.'
+    message.value = 'Veuillez remplir tous les champs.'
     return
   }
 
   // Search for the client 
-  const clientTrouve = insiders.find(
+  const clientTrouve = insiders.value.find(
     (client) => client.email === email.value && client.password === password.value
   )
 
   if (!clientTrouve) {
-    errorMessage.value = 'Email ou mot de passe incorrect.'
+    message.value = 'Email ou mot de passe incorrect.'
     return
   }
 
@@ -35,10 +34,6 @@ const password = ref('')
 <template>
   <form @submit.prevent="handleSubmit" class="my-form">
 
-    <div v-if="errorMessage" class="alert-error">
-      {{ errorMessage }}
-    </div>
-
     <div class="field">
       <label>Email :</label>
       <input type="email" v-model.trim="email" />
@@ -50,6 +45,10 @@ const password = ref('')
     </div>
 
     <button type="submit">Submit</button>
+
+    <div v-if="message" class="alert-error">
+      {{ message }}
+    </div> 
 
   </form>
 </template>
@@ -67,19 +66,19 @@ const password = ref('')
     box-sizing: border-box;
 }
 
-.field {
+  .field {
     display: flex;
     flex-direction: column; 
     gap: 5px;
 }
 
-.field label {
+  .field label {
     font-size: 14px;
     font-weight: bold;
     color: #000000;
 }
 
-.field input {
+  .field input {
     width: 100%;
     padding: 10px 12px;
     border: 2px solid #ddd;
@@ -90,7 +89,12 @@ const password = ref('')
     box-sizing: border-box;
 }
 
-.field input:focus {
+  .field input:focus {
     border-color: #b30000;
 }
+
+  .alert-error{
+    color: #fd0404;
+  }
+
 </style>

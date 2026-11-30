@@ -39,27 +39,28 @@ function reset(){
     <header >
         <img src="/logo.png" alt="Icon" id="logo" />
         <div class="logo-text">
-          <h1>Lego Website</h1>
-          <p>New construction for your home</p>
-          <router-link to="/store" class="button">Store</router-link>
-          <router-link to="/help" class="button">Help</router-link>
+            <h1>Lego Website</h1>
+            <p>New construction for your home</p>
+            <router-link to="/store" class="button">Store</router-link>
+            <router-link to="/help" class="button">Help</router-link>
 
-        </div>
+          </div>
     </header>
     <main>
-      <button @click = "reset()">reset</button>
+        <button @click = "reset()">reset</button>
 
+        <div v-show = true id="bloc-button">
+            <div class="bloc-form">
+                <button @click = "click('create')">Create an account</button>
+                <signIn v-if="choice === 'create'"/> 
+            </div>
+            <div class="bloc-form"> 
+                <button @click = "click('login')">Log In</button>
+                <signUp v-if="choice === 'login'"/> 
+            </div>
+        </div> 
 
-      <div v-show = true id="bloc-button">
-        <div class="bloc-form">
-          <button @click = "click('create')">Create an account</button>
-          <signIn v-if="choice === 'create'"/> 
-        </div>
-        <div class="bloc-form"> 
-          <button @click = "click('login')">Log In</button>
-          <signUp v-if="choice === 'login'"/> 
-        </div>
-      </div> 
+        <router-view></router-view>
     </main>
 </template>
 

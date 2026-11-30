@@ -33,6 +33,7 @@ main {
   color: black;
   background-color: white; 
   display: flex;
+  flex-direction: column;
   justify-content: center;
   padding: 20px 40px;
   border-bottom: 1px solid #ddd;

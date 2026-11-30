@@ -9,6 +9,13 @@ const name = ref('')
 function handleSubmit() {
   console.log('ca marche')
 
+  errorMessage.value = ''
+
+  if (!name.value || lastName.value || !email.value || !password.value ) {
+    errorMessage.value = 'Veuillez remplir tous les champs.'
+    return
+  }
+
   insiders.value.push({
     id: insiders.value.length + 1,
     name: name.value,
@@ -60,11 +67,11 @@ const password = ref('')
 
 <button type="submit">Submit</button>
 
-</form>
-
   <div>
     <h2>{{ message }}</h2>
   </div>
+
+</form>
 </template>
 
 <style scoped>
@@ -106,5 +113,9 @@ const password = ref('')
 .field input:focus {
     border-color: #b30000;
 }
+
+  .alert-error{
+    color: #fd0404;
+  }
 
 </style>
