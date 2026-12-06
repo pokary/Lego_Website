@@ -1,63 +1,78 @@
 <script setup>
     import { computed } from 'vue'
-    import { useRoute, useRouter } from 'vue-router'
-    import { ref } from 'vue';
     import { legoAvailable } from '@/legoBDD.js'
 
-    // Router object 
-    const route = useRoute()
-    const router = useRouter()
-
-    // Extract the ID   
-    const LegoId = computed(() => parseInt(route.params.id))
-
-    // Searching the book 
-    const book = computed(() => {
-    return props.books.find(b => b.id === bookId.value)
+   const legos =  defineProps({
+        lego: {
+        type: Object,
+        required: true
+        }
     })
 
-    const emit = defineEmits(['delete-book'])
-    const showVerif = ref(false)
-    function DeleteBook() {
-        emit('delete-book', book.value.id)
-        showVerif.value = false 
-        router.push('/')
-    }
+// Function to cut at 100 characters
+const notesPreview = computed(() => {
+  if (!legos.lego.description) return "No description available."
+  if (legos.lego.description.length > 100) {
+    return legos.lego.description.substring(0, 100) + "..."
+  }
+  return legos.lego.description
+})
 </script>
 
 
 <template>
-   <div>
-        <div class="links"> 
-        <router-link :to="`/`" class="details-link"> Back to My Shelf  </router-link>
-        </div> <br>
-
-        <div class="book-card" v-if="book">
-            <div class="book-card-header">
-                <span class="direction"> Book Details </span>
-                <h2> {{book.title}} </h2>
-            </div>
-            <div class="book-card-body">
-                <p><strong>Author :</strong> {{book.author}}</p>
-                <p><strong>Genre :</strong> {{book.genre}}</p>
-                <p><strong>Status :</strong> {{book.status}}</p>
-                <p><strong>Notes :</strong> {{book.notes}}</p>
-                <div class="actions-buttons">
-                    <button id="delete_button" @click="showVerif = true">Delete book</button>
-                    <router-link id="edit_button":to="`/books/${book.id}/edit`" class="btn-edit">Edit book</router-link>
-                </div>
-                <div v-if="showVerif" class="messageVerif">
-                    <p> Remove <strong> {{ book.title }}</strong> definitively from your shelf ?</p>
-                    <button @click="DeleteBook" id="delete_button">Confirm Delete</button>
-                    <button @click="showVerif = false" id="edit_button">Keep Book</button>
-                </div>
-            </div>
+    <div class="lego-card">
+        <div class="lego-card-header">
+            <span class="direction"> {{legos.lego.theme}}</span>
+            <h2> {{legos.lego.name}} </h2>
         </div>
-
-        <div v-else>
-            <p> Book not found. </p>
-            <p>The book you are looking for doesn't exist on your shelf.</p>
+        <div class="lego-card-body">
+            <p><strong>Price :</strong> {{legos.lego.price?.toFixed(2)}} €</p>
+            <p><strong>Number of pieces :</strong> {{legos.lego.nbPieces}}</p>
+            <p><strong>Description :</strong> {{notesPreview}}</p>
+            <router-link :to="`/command/${legos.lego.id}`"> Command now → </router-link>
         </div>
-   </div>
-
+    </div>
 </template>
+
+
+<style scoped>
+    .lego-card {
+        background: white;
+        border: 1px solid rgba(5, 84, 174, 0.12);
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: box-shadow 0.25s, transform 0.25s;
+        margin: 10px;
+    }
+    .lego-card-header {
+        padding: 1.8rem 2rem 1.5rem;
+        font-size: large;
+        background-color: white;
+    }
+    .lego-card-body {
+        padding: 1.8rem 2rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column; 
+        gap: 1.2rem;
+        font-size: large;
+        margin: 20px;
+    }
+    .lego-card-body p {
+        font-size: large;
+        line-height: 1.75;
+    }
+    .direction {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #cf1e1e;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+</style>

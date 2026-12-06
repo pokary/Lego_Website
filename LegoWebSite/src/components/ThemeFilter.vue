@@ -1,12 +1,20 @@
 <script setup>
-    import { ref } from 'vue';
+import {ref } from 'vue'
     import { legoAvailable } from '@/legoBDD.js'
-    //to prevent the change
-    const emit = defineEmits(['update:currentStatus'])
     const currentTheme = ref('All Legos')
 
+    const legos = defineProps({
+        currentTheme: {
+        type: String,
+        required: true
+        }
+    })
+
+    //to prevent the change
+    const emit = defineEmits(['update:currentTheme'])
+
     // Array to do a loop 
-    const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'All Legos']
+    const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'Lords of the ring', 'All Legos']
 
     // Compute the number of each category 
     function getCount(theme) {
@@ -16,14 +24,14 @@
 
     function selectTheme(theme) {
         currentTheme.value = theme
-        emit('update:currentStatus', theme)
+        emit('update:currentTheme', theme)
     }
 
 </script>
 
 <template>
     <div class="filter-bar">
-      <button v-for="theme in themes" :key="theme" :class="['filter-btn', { active: currentTheme === theme }]" @click="selectTheme(theme)">
+      <button v-for="theme in themes" :key="theme" :class="['filter-btn', { active: legos.currentTheme === theme }]" @click="selectTheme(theme)">
     {{ theme }} <span class="count">{{ getCount(theme) }}</span>
       </button>
     </div>

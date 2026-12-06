@@ -5,7 +5,7 @@ import signUp from './components/signUp.vue'
 import Store from '../src/components/Store.vue'
 import Command from '../src/components/Command.vue'
 import Help from '../src/components/Help.vue'
-import { insiders } from './store'
+import { insiders } from './AccountBDD.js'
 const userEmail = ref('')
 const choice = ref('')
 

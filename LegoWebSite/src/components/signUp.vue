@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { insiders } from '../store'
+import { insiders } from '../AccountBDD'
 const message = ref('')
 
 function handleSubmit() {

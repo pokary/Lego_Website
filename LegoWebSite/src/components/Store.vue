@@ -1,52 +1,56 @@
 <script setup>
     import { computed, ref } from 'vue'
-    import BookCard from '../components/LegoCard.vue'
+    import LegoCard from '../components/LegoCard.vue'
     import ThemeFilter from '../components/ThemeFilter.vue'
     import { legoAvailable } from '@/legoBDD.js'
 
     // To compute the length 
-    const totalLegos = computed(() => props.books.length)
+    const totalLegos = computed(() => legoAvailable.value.length)
 
-    // "All Books" category
-    const currentStatus = ref('All Legos')
+    // "All Legos" category
+    const currentTheme = ref('All Legos')
 
-    // Compute books to show with the current status
+    // Compute legos to show with the current status
     const filteredLegos = computed(() => {
-    if (currentStatus.value === 'All Legos') {
-      return props.books
+    if (currentTheme.value === 'All Legos') {
+      return legoAvailable.value
     }
-    return props.books.filter(lego => book.status === currentStatus.value)
+    return legoAvailable.value.filter(lego => lego.theme === currentTheme.value)
     })
+
+    let isOnStock = false; 
+    for (const lego of legoAvailable.value) {
+        if (lego.quantity > 0) {
+            isOnStock = true; 
+        }
+    }
 </script>
 
 <template>
-  <div>
+    <div>
     
     <div>
-      <h1>Lego : an open world</h1>
-      <span>Showing {{ filteredLegos.length}} of {{ totalLegos }} legos</span>
+        <h1>Lego : an open world</h1>
+        <span>Showing {{ filteredLegos.length}} of {{ totalLegos }} legos</span>
     </div>
 
-     <ThemeFilter 
-      :books="books" 
-      :currentStatus="currentStatus"
-      @update:currentStatus="(val) => currentStatus = val"
-    />
-    <div v-if="filteredLegos.length === 0">
-        <p> No legos with this theme</p>
+    <ThemeFilter v-model:currentTheme="currentTheme"/>
+
+
+    <div v-if="totalLegos === 0 || isOnStock === false">
+        <h2>Sorry, we run out of legos!</h2>
+        <h2>Come back later!</h2>
     </div>
 
-    <div v-if="legos.length === 0">
-      <h2>Your shelf is empty.</h2>
-      <p>Add your first book to begin your reading journey.</p>
-      <router-link to="/add" class="button">Add Book</router-link>
+    <div v-else-if="filteredLegos.length === 0">
+        <h2> No legos with this theme</h2>
     </div>
 
     <div v-else class="lego-grid">
       <LegoCard 
-        v-for="book in filteredBooks" 
-        :key="book.id" 
-        :book="book" 
+        v-for="legoAvailable in filteredLegos" 
+        :key="legoAvailable.id" 
+        :lego="legoAvailable" 
       />
     </div>
 
