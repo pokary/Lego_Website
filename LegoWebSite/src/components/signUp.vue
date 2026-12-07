@@ -22,8 +22,6 @@ function handleSubmit() {
     return
   }
 
-  console.log('Connexion réussie pour :', clientTrouve)
-
 }
 
 
