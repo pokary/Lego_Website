@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { insiders } from '../AccountBDD'
 
-const emit = defineEmits(['emitMail'])
+const emit = defineEmits(['emitID'])
 const emitedValue = ref('')
 
 
@@ -44,7 +44,7 @@ function handleSubmit() {
 
   successMessage.value = 'inscription successful !'
 
-  emit('emitMail', emitedValue.value)
+  emit('emitID', emitedValue.value)
 }
 
 const lastName = ref('')

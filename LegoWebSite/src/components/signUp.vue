@@ -3,6 +3,10 @@ import { ref } from 'vue'
 import { insiders } from '../AccountBDD'
 const message = ref('')
 
+const emit = defineEmits(['emitID'])
+const emitedValue = ref('')
+
+
 function handleSubmit() {
 
   message.value = ''
@@ -21,6 +25,9 @@ function handleSubmit() {
     message.value = 'Email ou mot de passe incorrect.'
     return
   }
+
+  emit('emitID', clientTrouve.id)
+
 
 }
 

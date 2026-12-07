@@ -52,11 +52,11 @@ function reset(){
         <div v-show = "userid==-1" id="bloc-button">
             <div class="bloc-form">
                 <button @click = "click('create')">Create an account</button>
-                <signIn v-if="choice === 'create'" @emitMail="userid = $event"/> 
+                <signIn v-if="choice === 'create'" @emitID="userid = $event"/> 
             </div>
             <div class="bloc-form"> 
                 <button @click = "click('login')">Log In</button>
-                <signUp v-if="choice === 'login'"/> 
+                <signUp v-if="choice === 'login'" @emitID="userid = $event"/> 
             </div>
         </div> 
 
