@@ -5,13 +5,13 @@ const message = ref('Hello !')
 
 
 const name = ref('')
-
+const successMessage = ref('')
 function handleSubmit() {
   console.log('ca marche')
 
   errorMessage.value = ''
 
-  if (!name.value || lastName.value || !email.value || !password.value ) {
+  if (!name.value || !lastName.value || !email.value || !password.value ) {
     errorMessage.value = 'Veuillez remplir tous les champs.'
     return
   }
@@ -27,6 +27,12 @@ function handleSubmit() {
 
   console.log(insiders.value, 'caca')
 
+
+  successMessage.value = 'Inscription réussie !'
+  name.value = ''
+  lastName.value = ''
+  email.value = ''
+  password.value = ''
 }
 
 const lastName = ref('')
@@ -68,7 +74,7 @@ const password = ref('')
 <button type="submit">Submit</button>
 
   <div>
-    <h2>{{ message }}</h2>
+    {{ successMessage }}
   </div>
 
 </form>
