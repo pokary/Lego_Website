@@ -6,7 +6,7 @@ import Store from '../src/components/Store.vue'
 import Command from '../src/components/Command.vue'
 import Help from '../src/components/Help.vue'
 import { insiders } from './AccountBDD.js'
-const userEmail = ref('')
+const userid = ref(-1)
 const choice = ref('')
 
 
@@ -49,16 +49,27 @@ function reset(){
     <main>
         <button @click = "reset()">reset</button>
 
-        <div v-show = true id="bloc-button">
+        <div v-show = "userid==-1" id="bloc-button">
             <div class="bloc-form">
                 <button @click = "click('create')">Create an account</button>
-                <signIn v-if="choice === 'create'"/> 
+                <signIn v-if="choice === 'create'" @emitMail="userid = $event"/> 
             </div>
             <div class="bloc-form"> 
                 <button @click = "click('login')">Log In</button>
                 <signUp v-if="choice === 'login'"/> 
             </div>
         </div> 
+
+
+
+
+        <div v-if = "userid!=-1">
+            <p>Welcome, {{ insiders[userid-1].name }} {{ insiders[userid-1].lastName }}!</p>
+            <p>Your email: {{ insiders[userid-1].email }}</p>
+            <p>Your insider points: {{ insiders[userid-1].insiderPoints }}</p>
+        </div>
+
+        <Store/>
 
         <router-view></router-view>
     </main>

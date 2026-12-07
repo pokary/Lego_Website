@@ -1,6 +1,12 @@
 <script setup>
 import { ref } from 'vue'
 import { insiders } from '../AccountBDD'
+
+const emit = defineEmits(['emitMail'])
+const emitedValue = ref('')
+
+
+
 const message = ref('Hello !')
 
 
@@ -15,6 +21,7 @@ function handleSubmit() {
     errorMessage.value = 'Veuillez remplir tous les champs.'
     return
   }
+  emitedValue.value = insiders.value.length + 1
 
   insiders.value.push({
     id: insiders.value.length + 1,
@@ -28,11 +35,16 @@ function handleSubmit() {
   console.log(insiders.value, 'caca')
 
 
-  successMessage.value = 'Inscription réussie !'
   name.value = ''
   lastName.value = ''
   email.value = ''
   password.value = ''
+
+
+
+  successMessage.value = 'inscription successful !'
+
+  emit('emitMail', emitedValue.value)
 }
 
 const lastName = ref('')
