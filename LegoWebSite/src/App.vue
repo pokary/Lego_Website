@@ -41,8 +41,8 @@ function reset(){
         <div class="logo-text">
             <h1>Lego Website</h1>
             <p>New construction for your home</p>
-            <router-link to="/" class="button">Home</router-link>
-            <router-link to="/help" class="button">Help</router-link>
+            <router-link to="/" class="button" @click = "click('')">Home</router-link>
+            <router-link to="/help" class="button" @click = "click('help')">Help</router-link>
 
           </div>
     </header>
@@ -66,7 +66,7 @@ function reset(){
             <p>Your insider points: {{ insiders[userid-1].insiderPoints }}</p>
         </div>
 
-        <Store/>
+        <Store v-if="choice === ''"/>
 
         <router-view></router-view>
     </main>
