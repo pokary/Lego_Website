@@ -41,7 +41,7 @@ function reset(){
         <div class="logo-text">
             <h1>Lego Website</h1>
             <p>New construction for your home</p>
-            <router-link to="/store" class="button">Store</router-link>
+            <router-link to="/" class="button">Home</router-link>
             <router-link to="/help" class="button">Help</router-link>
 
           </div>
@@ -59,9 +59,6 @@ function reset(){
                 <signUp v-if="choice === 'login'" @emitID="userid = $event"/> 
             </div>
         </div> 
-
-
-
 
         <div v-if = "userid!=-1">
             <p>Welcome, {{ insiders[userid-1].name }} {{ insiders[userid-1].lastName }}!</p>
