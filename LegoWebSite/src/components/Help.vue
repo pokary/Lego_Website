@@ -125,19 +125,23 @@
     <main>
         <div id="bloc-chat">
             <div id="chat-window" ref="chatContainer">
-                <div v-for="(msg, index) in messages" :key="index" class="['message', msg.sender]">
-                    <span class="sender">{{ msg.text }}:</span>
+                <div v-for="(msg, index) in messages" :key="index" :class="['message', msg.sender]">
+                    <span class="sender">{{ msg.sender === 'bot' ? 'Bot' : 'You' }} : </span> {{ msg.text }}
                 </div>
             </div> 
-            <div id="chat-options" v-if="currentOptions.length > 0">
-                <p> Choose an issue or contact directly the hotline: 1-800-LEGO </p>
-                <button v-for="option in currentOptions" :key="option.label" @click="selectOption(option)" id="btn-option">
-                    {{ option.label }}
-                </button>
 
+            <div id="chat-options" v-if="currentOptions.length > 0">
+                <p class="options-title">Choose an issue or contact directly the hotline: 1-800-LEGO</p>
+                
+                <div class="buttons-group">
+                    <button v-for="option in currentOptions" :key="option.label" @click="selectOption(option)" class="btn-option">
+                        {{ option.label }}
+                    </button>
+                </div>
             </div>
-            <div id="chat-options">
-                <button  id="btn-option" @click="resetChat()">Reset</button>
+
+            <div class="reset-container">
+                <button class="btn-option reset-btn" @click="resetChat()">Reset</button>
             </div>
         </div>
     </main>
@@ -148,54 +152,111 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        height: 100vh;
+        padding-top: 40px; 
+        min-height: 100vh;
     }
 
     #chat-window {
-        width: 400px;
+        width: 100%;
+        max-width: 600px;
         height: 300px;
-        border: 1px solid #000000;
-        background-color: #d8d2d2;
-        padding: 10px;
+        border: 1px solid #ccc;
+        background-color: #f5f5f5;
+        padding: 15px;
+        border-radius: 10px;
         overflow-y: auto;
-        margin-bottom: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
     .message {
         margin-bottom: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        max-width: 80%;
     }
 
     .message.bot {
+        background-color: #e5e5ea;
+        align-self: flex-start;
         text-align: left;
     }
 
     .message.user {
+        background-color: #dc5555;
+        color: white;
+        align-self: flex-end;
         text-align: right;
+        margin-left: auto;
+    }
+
+    .sender {
+        font-weight: bold;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 2px;
     }
 
     #chat-options {
         display: flex;
-        justify-content: space-between;
-        width: 400px;
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 10px;
+        flex-direction: column; 
+        align-items: center;
+        width: 100%;
+        max-width: 800px;
+        gap: 15px;
     }
-    #btn-option {
-        display: inline-block;      
-        width: fit-content;         
-        padding: 0.65rem 1.4rem;   
+
+    .options-title {
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+        margin: 0;
+        color: #333;
+    }
+
+    .buttons-group {
+        display: flex;
+        flex-wrap: nowrap; 
+        justify-content: row;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .btn-option {
+        margin: 0; 
+        padding: 0.6rem 1.8rem;
+        align-items: center;
+        font-size: 16px;
+        text-decoration: none; 
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background-color: #280505;
+        color:rgb(255, 255, 255);
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center; 
         font-family: inherit;
-        font-size: large;
         font-weight: 600;
         letter-spacing: 0.02em;
-        color: #ffffff;
-        border: none;
-        border-radius: 10px;
+        border: 2px solid var(--border);
         cursor: pointer;
         box-shadow: 0 4px 12px rgba(5, 84, 174, 0.25);
-        background: linear-gradient(135deg, #cf1e1e, #a40c0c);
-        text-align: center;        
+        height: auto;     
+        min-height: 45px;  
+        width: fit-content; 
+    }
+    
+
+    .btn-option:hover {
+        transform: translateY(-2px);
+    }
+
+    .reset-container {
+        margin-top: 20px;
+    }
+
+    .reset-btn {
+        background: #666;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 </style>

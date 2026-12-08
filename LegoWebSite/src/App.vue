@@ -65,23 +65,27 @@ function reset(){
 </script>
 
 <template>
-
-    <header >
+    <header>
+      <div class="header-brand">
         <img src="/logo.png" alt="Icon" id="logo" />
         <div class="logo-text">
-            <h1>Lego Website</h1>
-            <p>New construction for your home</p>
-            <router-link to="/" class="button" @click = "click('')">Home</router-link>
-            <router-link to="/help" class="button" @click = "click('help')">Help</router-link>
-
-          </div>
+          <h1>Lego Website</h1>
+          <p>New construction for your home</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <router-link to="/" class="button" @click="click('')">Home</router-link>
+        <router-link to="/help" class="button" @click="click('help')">Help</router-link>
+        <router-link to="/" class="button" @click="click('')">Log out</router-link>  <!-- A CHANGER POUR LE LOGOUT -->
+        <button class="button" @click = "reset()">reset</button>
+      </nav>
     </header>
+    
     <main>
-        <button @click = "reset()">reset</button>
 
         <div v-show = "userid==-1" id="bloc-button">
             <div class="bloc-form">
-                <button @click = "click('create')">Create an account</button>
+                <button @click = "click('create')">Sign Up</button>
                 <signIn v-if="choice === 'create'" @emitID="userid = $event; choice = ''"/> 
             </div>
             <div class="bloc-form"> 

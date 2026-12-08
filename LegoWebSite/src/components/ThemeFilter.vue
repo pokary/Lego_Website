@@ -1,38 +1,82 @@
 <script setup>
-import {ref } from 'vue'
-    import { legoAvailable } from '@/legoBDD.js'
-    const currentTheme = ref('All Legos')
+import { legoAvailable } from '@/legoBDD.js'
 
-    const legos = defineProps({
-        currentTheme: {
+
+const props = defineProps({
+    currentTheme: {
         type: String,
         required: true
-        }
-    })
-
-    //to prevent the change
-    const emit = defineEmits(['update:currentTheme'])
-
-    // Array to do a loop 
-    const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'Lords of the ring', 'All Legos']
-
-    // Compute the number of each category 
-    function getCount(theme) {
-        if (theme === 'All Legos') return legoAvailable.value.length
-        return legoAvailable.value.filter(lego => lego.theme === theme).length
     }
+})
 
-    function selectTheme(theme) {
-        currentTheme.value = theme
-        emit('update:currentTheme', theme)
-    }
 
+const emit = defineEmits(['update:currentTheme'])
+
+
+const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'Lords of the ring', 'All Legos']
+
+function getCount(theme) {
+    if (theme === 'All Legos') return legoAvailable.value.length
+    return legoAvailable.value.filter(lego => lego.theme === theme).length
+}
+
+function selectTheme(event) {
+    const theme = event.target.value
+    emit('update:currentTheme', theme)
+}
 </script>
 
 <template>
     <div class="filter-bar">
-      <button v-for="theme in themes" :key="theme" :class="['filter-btn', { active: legos.currentTheme === theme }]" @click="selectTheme(theme)">
-    {{ theme }} <span class="count">{{ getCount(theme) }}</span>
-      </button>
+        <!-- Menu déroulant -->
+        <select 
+            class="theme-select" 
+            :value="currentTheme" 
+            @change="selectTheme"
+        >
+            <option 
+                v-for="theme in themes" 
+                :key="theme" 
+                :value="theme"
+            >
+                {{ theme }} ({{ getCount(theme) }})
+            </option>
+        </select>
     </div>
 </template>
+
+<style scoped>
+.filter-bar {
+    margin: 20px 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.theme-select {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #333;
+    background-color: white;
+    border: 2px solid #b30000;
+    border-radius: 25px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s ease;
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 1em;
+    
+}
+
+.theme-select:focus {
+    border-color: #8a0000;
+}
+
+.theme-select option {
+    font-weight: normal;
+    color: #333;
+    background: white;
+}
+</style>

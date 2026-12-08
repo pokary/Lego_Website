@@ -31,7 +31,7 @@
     <div>
     
     <div>
-        <h1>Lego : an open world</h1>
+        <h1>Explore the lastest Lego moments</h1>
         <span>Showing {{ filteredLegos.length}} of {{ totalLegos }} legos</span>
     </div>
 
