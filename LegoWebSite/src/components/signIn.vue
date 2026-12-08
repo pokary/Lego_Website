@@ -12,7 +12,9 @@ const message = ref('Hello !')
 
 const name = ref('')
 const successMessage = ref('')
-function handleSubmit() {
+
+
+async function handleSubmit() {
   console.log('ca marche')
 
   errorMessage.value = ''
@@ -21,30 +23,42 @@ function handleSubmit() {
     errorMessage.value = 'Veuillez remplir tous les champs.'
     return
   }
-  emitedValue.value = insiders.value.length + 1
-
-  insiders.value.push({
-    id: insiders.value.length + 1,
-    name: name.value,
-    lastName: lastName.value,
-    email: email.value,
-    password: password.value,
-    insiderPoints: 0
+  try {
+  const response = await fetch('http://localhost:3000/api/insiders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name.value,
+      lastName: lastName.value,
+      email: email.value,
+      password: password.value
+    })
   })
 
-  console.log(insiders.value, 'caca')
+  const data = await response.json()
 
+  if (!response.ok) {
+    errorMessage.value = data.error || 'Erreur lors de l’inscription.'
+    return
+  }
 
   name.value = ''
   lastName.value = ''
   email.value = ''
   password.value = ''
-
-
-
   successMessage.value = 'inscription successful !'
 
-  emit('emitID', emitedValue.value)
+  emit('emitID', data.id) 
+} catch (err) {
+  errorMessage.value = 'Impossible de contacter le serveur.'
+}
+
+
+
+
+
+
+
 }
 
 const lastName = ref('')

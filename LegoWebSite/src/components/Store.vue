@@ -3,6 +3,7 @@
     import LegoCard from '../components/LegoCard.vue'
     import ThemeFilter from '../components/ThemeFilter.vue'
     import { legoAvailable } from '@/legoBDD.js'
+    
 
     // To compute the length 
     const totalLegos = computed(() => legoAvailable.value.length)

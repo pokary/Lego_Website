@@ -1,0 +1,70 @@
+require('dotenv').config()
+const mysql = require('mysql2/promise')
+
+async function setup() {
+  const connection = await mysql.createConnection({
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    allowPublicKeyRetrieval: true,
+  })
+
+  await connection.query('CREATE DATABASE IF NOT EXISTS lego_db')
+  await connection.query('USE lego_db')
+
+  
+  await connection.query(`
+    CREATE TABLE IF NOT EXISTS insiders (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(50) NOT NULL,
+      lastName VARCHAR(50) NOT NULL,
+      email VARCHAR(100) NOT NULL UNIQUE,
+      password VARCHAR(100) NOT NULL,
+      insiderPoints INT NOT NULL DEFAULT 0
+    )
+  `)
+
+ 
+  await connection.query(`
+    CREATE TABLE IF NOT EXISTS lego_sets (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(100) NOT NULL,
+      theme VARCHAR(100) NOT NULL,
+      nbPieces INT NOT NULL,
+      price DECIMAL(10, 2) NOT NULL,
+      description TEXT NOT NULL,
+      quantity INT NOT NULL DEFAULT 0
+    )
+  `)
+
+  
+  const [users] = await connection.query('SELECT COUNT(*) AS count FROM insiders')
+  if (users[0].count === 0) {
+    await connection.query(
+      'INSERT INTO insiders (name, lastName, email, password, insiderPoints) VALUES ?',
+      [[
+        ['Alex', 'Doe', 'alex.doe@example.com', 'password123', 100],
+        ['Marie', 'Smith', 'marie.smith@example.com', 'password456', 150]
+      ]]
+    )
+  }
+
+  const [sets] = await connection.query('SELECT COUNT(*) AS count FROM lego_sets')
+  if (sets[0].count === 0) {
+    await connection.query(
+      'INSERT INTO lego_sets (name, theme, nbPieces, price, description, quantity) VALUES ?',
+      [[
+        ['Lego Focombe', 'Lords of the ring', 6167, 499.99, 'A detailed model of the Focombe from the Lord of the Rings series.', 10],
+        ['Lego Evoli', 'Pokemon', 587, 59.99, 'A cute and colorful model of the Evoli from the Pokemon series.', 20]
+      ]]
+    )
+  }
+
+  console.log('Base de données lego_db et tables initialisées avec succès !')
+  await connection.end()
+}
+
+setup().catch((err) => {
+  console.error('Erreur lors du setup :', err.message)
+})

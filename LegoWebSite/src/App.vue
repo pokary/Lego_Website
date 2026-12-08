@@ -1,5 +1,5 @@
 <script setup>
-import{ ref } from 'vue'
+import{ ref, watch } from 'vue'
 import signIn from './components/signIn.vue'
 import signUp from './components/signUp.vue'
 import Store from '../src/components/Store.vue'
@@ -8,6 +8,36 @@ import Help from '../src/components/Help.vue'
 import { insiders } from './AccountBDD.js'
 const userid = ref(-1)
 const choice = ref('')
+const userName = ref('')
+const userLastName = ref('')
+const userEmail = ref('')
+const userInsiderPoints = ref(0)
+
+watch(userid, async (newId) => {
+  if (newId === -1) {
+    // Si reset/déconnexion, on remet tout à zéro
+    userName.value = ''
+    userLastName.value = ''
+    userEmail.value = ''
+    userInsiderPoints.value = 0
+    return
+  }
+
+  try {
+    const response = await fetch(`http://localhost:3000/api/insiders/${newId}`)
+    if (response.ok) {
+      const data = await response.json()
+      userName.value = data.name
+      userLastName.value = data.lastName
+      userEmail.value = data.email
+      userInsiderPoints.value = data.insiderPoints
+    }
+  } catch (err) {
+    console.error('Erreur lors de la récupération du compte :', err)
+  }
+})
+
+
 
 
 function upd_IdLog(id){
@@ -26,9 +56,9 @@ function jsp(val){
 }
 
 function reset(){
-  console.log('reset')
   choice.value = ''
-  console.log(choice.value ==='login')
+  userid.value = -1
+  console.log('userid reset to -1')
 }
 
 
@@ -52,18 +82,19 @@ function reset(){
         <div v-show = "userid==-1" id="bloc-button">
             <div class="bloc-form">
                 <button @click = "click('create')">Create an account</button>
-                <signIn v-if="choice === 'create'" @emitID="userid = $event"/> 
+                <signIn v-if="choice === 'create'" @emitID="userid = $event; choice = ''"/> 
             </div>
             <div class="bloc-form"> 
                 <button @click = "click('login')">Log In</button>
-                <signUp v-if="choice === 'login'" @emitID="userid = $event"/> 
+                <signUp v-if="choice === 'login'" @emitID="userid = $event; choice = ''"/> 
             </div>
         </div> 
 
         <div v-if = "userid!=-1">
-            <p>Welcome, {{ insiders[userid-1].name }} {{ insiders[userid-1].lastName }}!</p>
-            <p>Your email: {{ insiders[userid-1].email }}</p>
-            <p>Your insider points: {{ insiders[userid-1].insiderPoints }}</p>
+            <p>logged in</p>
+            <p>Welcome {{userName}} {{userLastName}}</p>
+            <p>Email : {{userEmail}}</p>
+            <P>Points : {{userInsiderPoints}}</P>
         </div>
 
         <Store v-if="choice === ''"/>

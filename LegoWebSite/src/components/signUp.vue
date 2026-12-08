@@ -7,7 +7,7 @@ const emit = defineEmits(['emitID'])
 const emitedValue = ref('')
 
 
-function handleSubmit() {
+async function handleSubmit() {
 
   message.value = ''
 
@@ -17,16 +17,37 @@ function handleSubmit() {
   }
 
   // Search for the client 
-  const clientTrouve = insiders.value.find(
-    (client) => client.email === email.value && client.password === password.value
-  )
+try {
+    const response = await fetch('http://localhost:3000/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value
+      })
+    })
 
-  if (!clientTrouve) {
-    message.value = 'Email ou mot de passe incorrect.'
-    return
-  }
+    const data = await response.json()
 
-  emit('emitID', clientTrouve.id)
+if (!response.ok) {
+  message.value = data.error || 'Email ou mot de passe incorrect.'
+  return
+}
+
+emit('emitID', data.id)
+
+} catch (err) {
+  message.value = 'Impossible de contacter le serveur.'
+}
+
+
+
+
+
+
+
+
+
 
 
 }
