@@ -1,22 +1,25 @@
 <script setup>
     import { computed } from 'vue'
-    import { legoAvailable } from '@/legoBDD.js'
 
-   const legos =  defineProps({
+    const legos =  defineProps({
         lego: {
         type: Object,
         required: true
         }
     })
 
-// Function to cut at 100 characters
-const notesPreview = computed(() => {
-  if (!legos.lego.description) return "No description available."
-  if (legos.lego.description.length > 100) {
-    return legos.lego.description.substring(0, 100) + "..."
-  }
-  return legos.lego.description
-})
+    // Function to cut at 100 characters
+    const notesPreview = computed(() => {
+        if (!legos.lego.description) return "No description available."
+        if (legos.lego.description.length > 100) {
+        return legos.lego.description.substring(0, 100) + "..."
+        }
+        return legos.lego.description
+    })
+
+    const isOnStock = computed(() => {
+        return legos.lego.quantity > 0
+    })
 </script>
 
 
@@ -30,6 +33,8 @@ const notesPreview = computed(() => {
             <p><strong>Price :</strong> {{legos.lego.price?.toFixed(2)}} €</p>
             <p><strong>Number of pieces :</strong> {{legos.lego.nbPieces}}</p>
             <p><strong>Description :</strong> {{notesPreview}}</p>
+            <p v-if="isOnStock"><strong>In stock :</strong> {{legos.lego.quantity}}</p>
+            <p v-else style="color: red;"><strong>Out of stock</strong></p>
             <router-link :to="`/command/${legos.lego.id}`"> Command now → </router-link>
         </div>
     </div>

@@ -1,23 +1,24 @@
 <script setup>
-import { legoAvailable } from '@/legoBDD.js'
-
 
 const props = defineProps({
     currentTheme: {
         type: String,
         required: true
+    }, 
+
+    legos: {
+        type: Array,
+        required: true
     }
 })
 
-
 const emit = defineEmits(['update:currentTheme'])
-
 
 const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'Lords of the ring', 'All Legos']
 
 function getCount(theme) {
-    if (theme === 'All Legos') return legoAvailable.value.length
-    return legoAvailable.value.filter(lego => lego.theme === theme).length
+    if (theme === 'All Legos') return props.legos.length
+    return props.legos.filter(lego => lego.theme === theme).length
 }
 
 function selectTheme(event) {

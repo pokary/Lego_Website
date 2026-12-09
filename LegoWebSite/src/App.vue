@@ -38,8 +38,6 @@ watch(userid, async (newId) => {
 })
 
 
-
-
 function upd_IdLog(id){
   IdLog.value = id
 }
@@ -47,6 +45,7 @@ function upd_IdLog(id){
 function click(val){
   choice.value = val
   console.log(val)
+  console.log('Current ID:', userid.value)
 }
 
 function jsp(val){
@@ -59,6 +58,10 @@ function reset(){
   choice.value = ''
   userid.value = -1
   console.log('userid reset to -1')
+}
+
+function admin(){
+
 }
 
 
@@ -76,8 +79,8 @@ function reset(){
       <nav class="header-nav">
         <router-link to="/" class="button" @click="click('')">Home</router-link>
         <router-link to="/help" class="button" @click="click('help')">Help</router-link>
-        <router-link to="/" class="button" @click="click('')">Log out</router-link>  <!-- A CHANGER POUR LE LOGOUT -->
-        <button class="button" @click = "reset()">reset</button>
+        <router-link v-if="userid === 4" to="/admin/delivery" class="button" @click="click('admin')">Admin</router-link>
+        <button class="button" @click = "reset()">Log out</button>
       </nav>
     </header>
     

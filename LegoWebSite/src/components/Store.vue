@@ -1,13 +1,30 @@
 <script setup>
-    import { computed, ref } from 'vue'
+    import { computed, ref, onMounted } from 'vue'
     import LegoCard from '../components/LegoCard.vue'
     import ThemeFilter from '../components/ThemeFilter.vue'
-    import { legoAvailable } from '@/legoBDD.js'
     
 
     // To compute the length 
-    const totalLegos = computed(() => legoAvailable.value.length)
+    const legoAvailable = ref([])
+    const isLoading = ref(true)
 
+    onMounted(async () => {
+        try {
+            const response = await fetch('http://localhost:3000/api/sets')
+            const data = await response.json()
+            legoAvailable.value = data // On remplit notre ref
+            
+        } catch (error) {
+            console.error("Erreur de chargement :", error)
+        } finally {
+            isLoading.value = false
+        }
+
+    })
+
+
+    const totalLegos = computed(() => legoAvailable.value.length)
+    
     // "All Legos" category
     const currentTheme = ref('All Legos')
 
@@ -18,13 +35,6 @@
     }
     return legoAvailable.value.filter(lego => lego.theme === currentTheme.value)
     })
-
-    let isOnStock = false; 
-    for (const lego of legoAvailable.value) {
-        if (lego.quantity > 0) {
-            isOnStock = true; 
-        }
-    }
 </script>
 
 <template>
@@ -35,10 +45,9 @@
         <span>Showing {{ filteredLegos.length}} of {{ totalLegos }} legos</span>
     </div>
 
-    <ThemeFilter v-model:currentTheme="currentTheme"/>
+    <ThemeFilter v-model:currentTheme="currentTheme" :legos="filteredLegos"/>
 
-
-    <div v-if="totalLegos === 0 || isOnStock === false">
+    <div v-if="totalLegos === 0">
         <h2>Sorry, we run out of legos!</h2>
         <h2>Come back later!</h2>
     </div>
