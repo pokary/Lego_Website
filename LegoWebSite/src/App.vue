@@ -20,6 +20,7 @@ const userName = ref('')
 const userLastName = ref('')
 const userEmail = ref('')
 const userInsiderPoints = ref(0)
+const isAdmin = ref(false)
 
 watch(userid, async (newId) => {
   if (newId === -1) {
@@ -28,6 +29,7 @@ watch(userid, async (newId) => {
     userLastName.value = ''
     userEmail.value = ''
     userInsiderPoints.value = 0
+    isAdmin.value = false
     return
   }
 
@@ -39,6 +41,8 @@ watch(userid, async (newId) => {
       userLastName.value = data.lastName
       userEmail.value = data.email
       userInsiderPoints.value = data.insiderPoints
+      isAdmin.value = Boolean(data.admin)
+      console.log ('admin :' ,data.admin)
     }
   } catch (err) {
     console.error('Erreur lors de la récupération du compte :', err)
@@ -97,7 +101,7 @@ watch(() => route.path, (newPath) => {
         <router-link to="/" class="button" @click="click('')">Home</router-link>
         <router-link to="/help" class="button" @click="click('help')">Help</router-link>
         <router-link to="/command" class="button" @click="click('command')" v-if="userid !== -1">My orders</router-link>
-        <router-link v-if="userid === 2" to="/admin/delivery" class="button" @click="click('admin')">Admin</router-link>
+        <router-link v-if="isAdmin" to="/admin/delivery" class="button" @click="click('admin')">Admin</router-link>
         <button class="button" @click = "reset()" v-if="userid !== -1">Log out</button>
       </nav>
     </header>
@@ -118,10 +122,8 @@ watch(() => route.path, (newPath) => {
         </div> 
 
         <div v-if = "userid!=-1">
-            <p>logged in</p>
-            <p>Welcome {{userName}} {{userLastName}}</p>
-            <p>Email : {{userEmail}}</p>
-            <P>Points : {{userInsiderPoints}}</P>
+            <p id="account_name">Welcome back {{userName}} {{userLastName}} ! </p>
+            <p id="account_points">You have cumulate {{userInsiderPoints}} insiders points</p>
         </div>
 
 
@@ -160,6 +162,15 @@ watch(() => route.path, (newPath) => {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-}
+  }
+
+  #account_name {
+    font-size: x-large;
+    text-align: left;
+  }
+
+  #account_points {
+    text-align: right;
+  }
 
 </style>

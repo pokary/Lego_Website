@@ -29,7 +29,7 @@ const pool = mysql.createPool({
 app.get('/api/insiders', async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, name, lastName, email, insiderPoints FROM insiders ORDER BY id ASC'
+      'SELECT id, name, lastName, email, insiderPoints, admin FROM insiders ORDER BY id ASC'
     )
     res.status(200).json(rows)
   } catch (err) {
