@@ -41,7 +41,7 @@ app.get('/api/insiders', async (req, res) => {
 app.get('/api/insiders/:id', async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, name, lastName, email, insiderPoints FROM insiders WHERE id = ?',
+      'SELECT id, name, lastName, email, insiderPoints, admin FROM insiders WHERE id = ?',
       [req.params.id]
     )
     if (rows.length === 0) {
