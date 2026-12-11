@@ -23,3 +23,10 @@ Base de donnée (SQL) (à changer avec JSON)
 -> Gestion de la base de donnée du stock 
 
 Requete de chargement des données (Node.js)
+
+
+
+
+->Action de commander
+->fonction associée à stock system  
+->modifié checkStock 

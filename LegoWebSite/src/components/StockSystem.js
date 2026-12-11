@@ -29,4 +29,5 @@ export function checkStock(legoId) {
                 }
             }
         }
+        //crée une ligne dans la bdd de request à la factory 
     }

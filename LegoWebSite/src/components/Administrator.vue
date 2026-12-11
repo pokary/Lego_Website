@@ -61,6 +61,11 @@ async function shipped(orderId) {
     }
 }
 
+function submitForm(){ 
+    // création d'une ligne dans la base de donnée des commandes de la factory
+
+}
+
 
 
 
@@ -100,7 +105,31 @@ async function shipped(orderId) {
                     </td>
                 </tr>
             </tbody>
-        </table>
+        </table> <br>
+
+        <div id="form-container">
+            <div id="form-header">
+                <h1> Form for extra request to the factory </h1> <br>
+                <p> If you need extra stock for you store, in case of an event, please fill this form one month before the date of the event with the quantity and sets required</p> <br>
+            </div>
+
+            <form @submit.prevent="submitForm">
+                <div class="form-row">
+                    <label> Id of the request product </label>
+                    <input type="number" id="id_product" name="id_product"/>
+                </div>
+                <div class="form-row">
+                    <label> Quantity requested for this lego</label> 
+                    <input type="number" id="nb_product" name="nb_product"/>
+                </div>
+                <div>
+                    <button type="submit"> Submit the request</button>
+                </div>
+            </form>
+        </div>
+
+        <h2> Here is the command to the factory already executed :</h2>
+        <table></table>
     </main>
 </template>
 
@@ -123,5 +152,42 @@ async function shipped(orderId) {
     #low-stock {
         color: red;
         font-weight: bold;
+    }
+
+    .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    .form-row > * {
+        flex: 1;
+        min-width: 0; 
+    }
+
+    .form-header {
+    margin-bottom: 30px;
+    }
+
+    #form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        background: #dfdddd;
+        border-radius: 20px;
+    }
+    input {
+        padding: 0.7rem 1rem;
+        font-family: inherit;
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        box-sizing: border-box;
+        width: 100%; 
     }
 </style>
