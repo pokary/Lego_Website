@@ -14,6 +14,14 @@ async function setup() {
   await connection.query('USE lego_db')
 
   
+
+
+
+  await connection.query('DROP TABLE IF EXISTS orders')
+  await connection.query('DROP TABLE IF EXISTS insiders')
+
+
+
   await connection.query(`
     CREATE TABLE IF NOT EXISTS insiders (
       id INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,7 +29,8 @@ async function setup() {
       lastName VARCHAR(50) NOT NULL,
       email VARCHAR(100) NOT NULL UNIQUE,
       password VARCHAR(100) NOT NULL,
-      insiderPoints INT NOT NULL DEFAULT 0
+      insiderPoints INT NOT NULL DEFAULT 0,
+      admin BOOLEAN NOT NULL DEFAULT FALSE
     )
   `)
 
@@ -60,10 +69,10 @@ async function setup() {
   const [users] = await connection.query('SELECT COUNT(*) AS count FROM insiders')
   if (users[0].count === 0) {
     await connection.query(
-      'INSERT INTO insiders (name, lastName, email, password, insiderPoints) VALUES ?',
+      'INSERT INTO insiders (name, lastName, email, password, insiderPoints, admin) VALUES ?',
       [[
-        ['Alex', 'Doe', 'alex.doe@example.com', 'password123', 100],
-        ['Marie', 'Smith', 'marie.smith@example.com', 'password456', 150]
+        ['Alex', 'Doe', 'alex.doe@example.com', 'password123', 100, false],
+        ['Marie', 'Smith', 'marie.smith@example.com', 'password456', 150, true]
       ]]
     )
   }
