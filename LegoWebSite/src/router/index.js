@@ -12,9 +12,9 @@ const router = createRouter({
       name: 'Home',
       component: { render:()=>null } // Affiche rien au démarrage dans <router-view />
     },
-    { path: '/command/:id', name: 'Command', component: Command}, 
+    { path: '/command', name: 'Command', component: Command, props: true }, 
     { path: '/help', name: 'SAVpage', component: Help}, 
-    { path: '/admin/delivery', name: 'AdminDelivery', component: Adminstrator}
+    { path: '/admin/delivery', name: 'AdminDelivery', component: Adminstrator},
   ]
 })
 

@@ -23,15 +23,31 @@ const isLoading = ref(true)
 
     })
 
-    function shipped(legoId) {
-        deliveries.value = deliveries.value.map(delivery => {
-            if (delivery.id_set === legoId && delivery.status === 'Ready for Shipment') {
-                return { ...delivery, status: 'Shipped' }
+async function shipped(orderId) {
+        try {
+            const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'Shipped' })
+            })
+
+            if (response.ok) {
+                deliveries.value = deliveries.value.map(delivery => {
+                    if (delivery.id_order === orderId) {
+                        return { ...delivery, status: 'Shipped' }
+                    }
+                    return delivery
+                })
+                console.log('Order marked as shipped')
             }
-            return delivery
-        })
-        console.log('Order marked as shipped');
+        } catch (error) {
+            console.error('Erreur lors de la mise à jour :', error)
+        }
     }
+
+
+
+
 </script>
 <template>
     <main>
@@ -59,7 +75,7 @@ const isLoading = ref(true)
                     </td>
                     <td v-else>
                         {{ delivery.status }}
-                        <button @click="shipped(delivery.id_set)" > Shipment </button> 
+                        <button @click="shipped(delivery.id_order)" > Shipment </button> 
                         <p v-if="!checkStock(delivery.id_set)" id="low-stock">The stock for this Lego set is low ! Request for stock system sent.</p>
                     </td>
                 </tr>

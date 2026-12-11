@@ -174,6 +174,54 @@ app.get('/api/orders', async (req, res) => {
 
 
 
+app.get('/api/orders/user/:userId', async (req, res) => {
+  const { userId } = req.params
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT 
+         orders.id_order,
+         orders.id_user,
+         orders.id_set,
+         orders.quantity,
+         orders.status,
+         lego_sets.name AS set_name,
+         lego_sets.price AS set_price
+       FROM orders
+       JOIN lego_sets ON orders.id_set = lego_sets.id
+       WHERE orders.id_user = ?
+       ORDER BY orders.id_order DESC`,
+      [userId]
+    )
+    const formattedRows = rows.map(row => ({
+      ...row,
+      set_price: Number(row.set_price)
+    }))
+    res.status(200).json(formattedRows)
+  } catch (err) {
+    console.error('Erreur lors de la récupération des commandes :', err)
+    res.status(500).json({ error: 'Server error while loading user orders' })
+  }
+})
+
+
+app.put('/api/orders/:id', async (req, res) => {
+  const { status } = req.body
+  try {
+    const [result] = await pool.query(
+      'UPDATE orders SET status = ? WHERE id_order = ?',
+      [status, req.params.id]
+    )
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Order not found' })
+    }
+    res.status(200).json({ id_order: Number(req.params.id), status })
+  } catch (err) {
+    res.status(500).json({ error: 'Server error while updating order' })
+  }
+})
+
+
 // Start the server
 app.listen(3000, () => {
   console.log('Lego API server running at http://127.0.0.1:3000')

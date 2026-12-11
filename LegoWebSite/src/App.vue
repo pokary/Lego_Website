@@ -6,6 +6,14 @@ import Store from '../src/components/Store.vue'
 import Command from '../src/components/Command.vue'
 import Help from '../src/components/Help.vue'
 import { insiders } from './AccountBDD.js'
+import { useRouter, useRoute } from 'vue-router' 
+const router = useRouter()
+const route = useRoute()
+
+
+
+
+
 const userid = ref(-1)
 const choice = ref('')
 const userName = ref('')
@@ -58,12 +66,21 @@ function reset(){
   choice.value = ''
   userid.value = -1
   console.log('userid reset to -1')
+  router.push('/') // Redirige vers la page d'accueil après la déconnexion
 }
 
 function admin(){
 
 }
 
+
+
+// Si on arrive sur /command ou /admin sans être connecté, retour à l'accueil
+watch(() => route.path, (newPath) => {
+  if (userid.value === -1 && (newPath === '/command' || newPath.startsWith('/admin'))) {
+    router.push('/')
+  }
+}, { immediate: true })
 
 </script>
 
@@ -79,10 +96,13 @@ function admin(){
       <nav class="header-nav">
         <router-link to="/" class="button" @click="click('')">Home</router-link>
         <router-link to="/help" class="button" @click="click('help')">Help</router-link>
+        <router-link to="/command" class="button" @click="click('command')" v-if="userid !== -1">Command</router-link>
         <router-link v-if="userid === 2" to="/admin/delivery" class="button" @click="click('admin')">Admin</router-link>
-        <button class="button" @click = "reset()">Log out</button>
+        <button class="button" @click = "reset()" v-if="userid !== -1">Log out</button>
       </nav>
     </header>
+
+
     
     <main>
 
@@ -104,9 +124,14 @@ function admin(){
             <P>Points : {{userInsiderPoints}}</P>
         </div>
 
+
+
+
+
+        <router-view :userid="userid"></router-view>
+
         <Store v-if="choice === ''"/>
 
-        <router-view></router-view>
     </main>
 </template>
 

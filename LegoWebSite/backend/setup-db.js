@@ -38,6 +38,9 @@ async function setup() {
     )
   `)
 
+
+
+
   await connection.query(`
     CREATE TABLE IF NOT EXISTS orders (
       id_order INT AUTO_INCREMENT PRIMARY KEY,
@@ -81,14 +84,30 @@ async function setup() {
   const [orders] = await connection.query('SELECT COUNT(*) AS count FROM orders')
   if (orders[0].count === 0) {
     await connection.query(
-      'INSERT INTO orders ( id_order, id_set, id_user, quantity, status) VALUES ?',
+      'INSERT INTO orders ( id_set, id_user, quantity, status) VALUES ?',
       [[
-        [1, 1, 2, 2, 'Shipped'],
-        [2, 2, 1, 1, 'Pending'],
-        [3, 2, 3, 3, 'Ready for Shipment']
+        [1, 1, 1, 'Delivered'],
+        [2, 1, 2, 'Shipped'],
+        [1, 1, 1, 'Ready for Shipment'],
+        [2, 1, 3, 'Pending'],
+        [2, 1, 1, 'Cancelled'],
+
+
+
+
+        [1, 2, 2, 'Shipped'],
+        [2, 2, 1, 'Delivered'],
+        [1, 2, 1, 'Ready for Shipment'],
+        [2, 2, 4, 'Ready for Shipment'],
+        [1, 2, 1, 'Pending']
       ]]
     )
   }
+
+
+
+
+  
 
 
   console.log('Base de données lego_db et tables initialisées avec succès !')
