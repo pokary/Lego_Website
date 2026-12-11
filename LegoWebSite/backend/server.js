@@ -237,6 +237,58 @@ app.delete('/api/orders/:id', async (req, res) => {
 })
 
 
+
+
+
+  // ================= FACTORY REQUESTS ROUTES =================
+
+// Récupérer toutes les demandes usine (avec le nom du set Lego)
+app.get('/api/factory-requests', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT 
+         factoryRequests.id_request,
+         factoryRequests.id_set,
+         factoryRequests.quantity,
+         factoryRequests.status,
+         lego_sets.name AS set_name
+       FROM factoryRequests
+       JOIN lego_sets ON factoryRequests.id_set = lego_sets.id
+       ORDER BY factoryRequests.id_request ASC`
+    )
+    res.status(200).json(rows)
+  } catch (err) {
+    res.status(500).json({ error: 'Server error while loading factory requests' })
+  }
+})
+
+// Récupérer UNE demande usine précise par son ID (id_request)
+app.get('/api/factory-requests/:id', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT 
+         factoryRequests.id_request,
+         factoryRequests.id_set,
+         factoryRequests.quantity,
+         factoryRequests.status,
+         lego_sets.name AS set_name
+       FROM factoryRequests
+       JOIN lego_sets ON factoryRequests.id_set = lego_sets.id
+       WHERE factoryRequests.id_request = ?`,
+      [req.params.id]
+    )
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Factory request not found' })
+    }
+
+    res.status(200).json(rows[0])
+  } catch (err) {
+    res.status(500).json({ error: 'Server error while fetching factory request' })
+  }
+})
+
+
 // Start the server
 app.listen(3000, () => {
   console.log('Lego API server running at http://127.0.0.1:3000')

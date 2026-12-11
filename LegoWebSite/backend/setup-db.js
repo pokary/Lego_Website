@@ -63,6 +63,16 @@ async function setup() {
   `)
 
 
+    await connection.query(`
+    CREATE TABLE IF NOT EXISTS factoryRequests (
+      id_request INT AUTO_INCREMENT PRIMARY KEY,
+      id_set INT NOT NULL,
+      quantity INT NOT NULL,
+      status ENUM('Pending', 'Shipped', 'Delivered', 'Ready for Shipment') NOT NULL DEFAULT 'Pending',
+      FOREIGN KEY (id_set) REFERENCES lego_sets(id)
+    )
+  `)
+
 
 
   
@@ -112,6 +122,21 @@ async function setup() {
       ]]
     )
   }
+
+
+const [requests] = await connection.query('SELECT COUNT(*) AS count FROM factoryRequests')
+  if (requests[0].count === 0) {
+    await connection.query(
+      'INSERT INTO factoryRequests (id_set, quantity, status) VALUES ?',
+      [[
+        [1, 15, 'Pending'],
+        [2, 30, 'Ready for Shipment'],
+        [1, 10, 'Shipped'],
+        [2, 25, 'Delivered']
+      ]]
+    )
+  }
+
 
 
 
