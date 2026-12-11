@@ -159,6 +159,21 @@ app.put('/api/sets/:id', async (req, res) => {
   }
 })
 
+
+
+//================== ORDERS ROUTES =================
+
+app.get('/api/orders', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM orders ORDER BY id_order ASC')
+    res.status(200).json(rows)
+  } catch (err) {
+    res.status(500).json({ error: 'Server error while loading orders' })
+  }
+})
+
+
+
 // Start the server
 app.listen(3000, () => {
   console.log('Lego API server running at http://127.0.0.1:3000')

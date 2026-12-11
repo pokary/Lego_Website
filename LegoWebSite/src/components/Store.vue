@@ -12,7 +12,7 @@
         try {
             const response = await fetch('http://localhost:3000/api/sets')
             const data = await response.json()
-            legoAvailable.value = data // On remplit notre ref
+            legoAvailable.value = data 
             
         } catch (error) {
             console.error("Erreur de chargement :", error)

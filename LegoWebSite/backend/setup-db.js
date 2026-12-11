@@ -38,6 +38,21 @@ async function setup() {
     )
   `)
 
+  await connection.query(`
+    CREATE TABLE IF NOT EXISTS orders (
+      id_order INT AUTO_INCREMENT PRIMARY KEY,
+      id_set INT NOT NULL,
+      id_user INT NOT NULL,
+      quantity INT NOT NULL,
+      status ENUM('Pending', 'Shipped', 'Delivered', 'Cancelled', 'Ready for Shipment') NOT NULL DEFAULT 'Pending',
+      FOREIGN KEY (id_set) REFERENCES lego_sets(id),
+      FOREIGN KEY (id_user) REFERENCES insiders(id)
+    )
+  `)
+
+
+
+
   
   const [users] = await connection.query('SELECT COUNT(*) AS count FROM insiders')
   if (users[0].count === 0) {
@@ -60,6 +75,21 @@ async function setup() {
       ]]
     )
   }
+
+
+
+  const [orders] = await connection.query('SELECT COUNT(*) AS count FROM orders')
+  if (orders[0].count === 0) {
+    await connection.query(
+      'INSERT INTO orders ( id_order, id_set, id_user, quantity, status) VALUES ?',
+      [[
+        [1, 1, 2, 2, 'Shipped'],
+        [2, 2, 1, 1, 'Pending'],
+        [3, 2, 3, 3, 'Ready for Shipment']
+      ]]
+    )
+  }
+
 
   console.log('Base de données lego_db et tables initialisées avec succès !')
   await connection.end()
