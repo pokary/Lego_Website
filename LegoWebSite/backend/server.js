@@ -221,6 +221,21 @@ app.put('/api/orders/:id', async (req, res) => {
   }
 })
 
+app.delete('/api/orders/:id', async (req, res) => {
+  try {
+    const [result] = await pool.query(
+      'DELETE FROM orders WHERE id_order = ?',
+      [req.params.id]
+    )
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Order not found' })
+    }
+    res.status(200).json({ message: 'Order deleted', id_order: Number(req.params.id) })
+  } catch (err) {
+    res.status(500).json({ error: 'Server error while deleting order' })
+  }
+})
+
 
 // Start the server
 app.listen(3000, () => {

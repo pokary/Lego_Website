@@ -96,7 +96,7 @@ watch(() => route.path, (newPath) => {
       <nav class="header-nav">
         <router-link to="/" class="button" @click="click('')">Home</router-link>
         <router-link to="/help" class="button" @click="click('help')">Help</router-link>
-        <router-link to="/command" class="button" @click="click('command')" v-if="userid !== -1">Command</router-link>
+        <router-link to="/command" class="button" @click="click('command')" v-if="userid !== -1">My orders</router-link>
         <router-link v-if="userid === 2" to="/admin/delivery" class="button" @click="click('admin')">Admin</router-link>
         <button class="button" @click = "reset()" v-if="userid !== -1">Log out</button>
       </nav>

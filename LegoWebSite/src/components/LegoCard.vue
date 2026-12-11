@@ -35,7 +35,7 @@
             <p><strong>Description :</strong> {{notesPreview}}</p>
             <p v-if="isOnStock"><strong>In stock :</strong> {{legos.lego.quantity}}</p>
             <p v-else style="color: red;"><strong>Out of stock</strong></p>
-            <router-link :to="`/command/${legos.lego.id}`"> Command now → </router-link>
+            <button v-if="isOnStock">Order Now</button>
         </div>
     </div>
 </template>
@@ -80,4 +80,14 @@
         display: block;
     }
 
+
+.lego-card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+button:hover{
+    background-color: #0056b3;
+    color: white;
+}
 </style>

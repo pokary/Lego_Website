@@ -46,6 +46,23 @@ async function shipped(orderId) {
     }
 
 
+    async function deleteOrder(orderId) {
+    try {
+        const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
+            method: 'DELETE'
+        })
+
+        if (response.ok) {
+            deliveries.value = deliveries.value.filter(delivery => delivery.id_order !== orderId)
+            console.log('Order deleted')
+        }
+    } catch (error) {
+        console.error('Erreur lors de la suppression :', error)
+    }
+}
+
+
+
 
 
 </script>
@@ -70,13 +87,16 @@ async function shipped(orderId) {
                     <td>{{ delivery.id_user }}</td>
                     <td>{{ delivery.id_set }}</td>
                     <td>{{ delivery.quantity }}</td>
-                    <td v-if="delivery.status != 'Ready for Shipment'">
-                        {{ delivery.status }}
-                    </td>
-                    <td v-else>
+                    <td v-if="delivery.status == 'Ready for Shipment'">
                         {{ delivery.status }}
                         <button @click="shipped(delivery.id_order)" > Shipment </button> 
                         <p v-if="!checkStock(delivery.id_set)" id="low-stock">The stock for this Lego set is low ! Request for stock system sent.</p>
+                    </td>
+                    <td v-else-if ="delivery.status == 'Cancelled'">
+                        {{ delivery.status }} <button @click="deleteOrder(delivery.id_order)" > Delete </button>
+                    </td>
+                    <td v-else>
+                        {{ delivery.status }}
                     </td>
                 </tr>
             </tbody>
