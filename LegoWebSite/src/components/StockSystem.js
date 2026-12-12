@@ -17,17 +17,27 @@ const legoAvailable = ref([])
 
     })
 
+export async function checkStock(legoId, legoAvailable) {
+    const lego = legoAvailable.find(l => l.id === legoId);
+    
+    if (!lego) return false;
 
-
-export function checkStock(legoId) {
-        for (const lego of legoAvailable.value) {
-            if (lego.id === legoId) {
-                if (lego.stock <= 0) {
-                    return false; // Stock is empty
-                } else {
-                    return true; // Stock is available
-                }
-            }
-        }
-        //crée une ligne dans la bdd de request à la factory 
+    if (lego.stock > 0) {
+        return true;
     }
+
+    try {
+        await fetch('http://localhost:3000/api/factory', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ legoId: legoId })
+        });
+        console.log(`Demande envoyée à l'usine pour le Lego ${legoId}`);
+    } catch (error) {
+        console.error("Erreur lors de l'envoi à l'usine :", error);
+    }
+
+    return false;
+}
+
+

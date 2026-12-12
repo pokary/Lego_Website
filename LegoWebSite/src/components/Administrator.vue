@@ -7,7 +7,22 @@ import { checkStock } from '../components/StockSystem.js'
 
 const deliveries = ref([])
 const isLoading = ref(true)
+const factory = ref([])
 
+
+    onMounted(async () => {
+        try {
+            const response = await fetch('http://localhost:3000//api/factory-requests')
+            const data = await response.json()
+            factory.value = data 
+            
+        } catch (error) {
+            console.error("Erreur de chargement de la factory:", error)
+        } finally {
+            isLoading.value = false
+        }
+
+    })
 
     onMounted(async () => {
         try {
@@ -16,7 +31,7 @@ const isLoading = ref(true)
             deliveries.value = data 
             
         } catch (error) {
-            console.error("Erreur de chargement :", error)
+            console.error("Erreur de chargement des commandes:", error)
         } finally {
             isLoading.value = false
         }
@@ -95,7 +110,7 @@ function submitForm(){
                     <td v-if="delivery.status == 'Ready for Shipment'">
                         {{ delivery.status }}
                         <button @click="shipped(delivery.id_order)" > Shipment </button> 
-                        <p v-if="!checkStock(delivery.id_set)" id="low-stock">The stock for this Lego set is low ! Request for stock system sent.</p>
+                        <p v-if="checkStock(delivery.id_set)" id="low-stock">The stock for this Lego set is low ! Request for stock system sent.</p>
                     </td>
                     <td v-else-if ="delivery.status == 'Cancelled'">
                         {{ delivery.status }} <button @click="deleteOrder(delivery.id_order)" > Delete </button>
@@ -129,7 +144,27 @@ function submitForm(){
         </div>
 
         <h2> Here is the command to the factory already executed :</h2>
-        <table></table>
+        <table>
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Lego ID</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Set name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="request in factory" :key="factory.id_request">
+                    <td>{{ request.id_request }}</td>
+                    <td>{{ request.id_set }}</td>
+                    <td>{{ request.quantity }}</td>
+                    <td>{{ request.status }}</td>
+                    <td> {{ request.set_name }}</td>
+                </tr>
+            </tbody>
+
+        </table>
     </main>
 </template>
 
