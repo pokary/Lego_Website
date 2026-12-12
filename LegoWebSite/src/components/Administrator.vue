@@ -4,39 +4,40 @@ import { ref, onMounted } from 'vue'
 import { checkStock } from '../components/StockSystem.js'
 
 
-
 const deliveries = ref([])
 const isLoading = ref(true)
 const factory = ref([])
 
+const newLegoId = ref('')
+const newQuantity = ref('')
+const formMessage = ref('')
 
-    onMounted(async () => {
-        try {
-            const response = await fetch('http://localhost:3000//api/factory-requests')
-            const data = await response.json()
-            factory.value = data 
-            
-        } catch (error) {
-            console.error("Erreur de chargement de la factory:", error)
-        } finally {
-            isLoading.value = false
+async function fetchFactoryRequests() {
+    try {
+        const response = await fetch('http://localhost:3000/api/factory-requests')
+        if (response.ok) {
+            factory.value = await response.json()
         }
+    } catch (error) {
+        console.error("Erreur de chargement de la factory:", error)
+    }
+}
 
-    })
-
-    onMounted(async () => {
-        try {
-            const response = await fetch('http://localhost:3000/api/orders')
-            const data = await response.json()
-            deliveries.value = data 
-            
-        } catch (error) {
-            console.error("Erreur de chargement des commandes:", error)
-        } finally {
-            isLoading.value = false
+async function fetchDeliveries() {
+    try {
+        const response = await fetch('http://localhost:3000/api/orders')
+        if (response.ok) {
+            deliveries.value = await response.json()
         }
+    } catch (error) {
+        console.error("Erreur de chargement des commandes:", error)
+    }
+}
 
-    })
+onMounted(async () => {
+    await Promise.all([fetchFactoryRequests(), fetchDeliveries()])
+    isLoading.value = false
+})
 
 async function shipped(orderId) {
         try {
@@ -76,18 +77,36 @@ async function shipped(orderId) {
     }
 }
 
-async function submitForm(){ 
-    try {
-        await fetch('http://localhost:3000/api/factory', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ legoId: legoId })
-        });
-        console.log(`Demande envoyée à l'usine pour le Lego ${legoId}`);
-    } catch (error) {
-        console.error("Erreur lors de l'envoi à l'usine :", error);
+async function submitForm() {
+    formMessage.value = ''
+
+    if (!newLegoId.value || !newQuantity.value) {
+        formMessage.value = 'Veuillez remplir tous les champs.'
+        return
     }
 
+    try {
+        const response = await fetch('http://localhost:3000/api/factory-requests', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id_set: Number(newLegoId.value),
+                quantity: Number(newQuantity.value)
+            })
+        })
+
+        if (response.ok) {
+            await fetchFactoryRequests()
+            newLegoId.value = ''
+            newQuantity.value = ''
+            formMessage.value = 'Demande envoyée à l’usine avec succès !'
+        } else {
+            formMessage.value = 'Erreur : ID de set introuvable ou invalide.'
+        }
+    } catch (error) {
+        console.error("Erreur lors de l'envoi à l'usine :", error)
+        formMessage.value = 'Erreur de connexion au serveur.'
+    }
 }
 
 
@@ -139,16 +158,17 @@ async function submitForm(){
 
             <form @submit.prevent="submitForm">
                 <div class="form-row">
-                    <label> Id of the request product </label>
-                    <input type="number" id="id_product" name="id_product"/>
+                    <label for="id_product">Id of the request product</label>
+                    <input v-model.number="newLegoId" type="number" id="id_product" name="id_product" min="1" required />
                 </div>
                 <div class="form-row">
-                    <label> Quantity requested for this lego</label> 
-                    <input type="number" id="nb_product" name="nb_product"/>
+                    <label for="nb_product">Quantity requested for this lego</label>
+                    <input v-model.number="newQuantity" type="number" id="nb_product" name="nb_product" min="1" required />
                 </div>
                 <div>
-                    <button type="submit"> Submit the request</button>
+                    <button type="submit">Submit the request</button>
                 </div>
+                <p v-if="formMessage" style="margin-top: 10px; font-weight: bold;">{{ formMessage }}</p>
             </form>
         </div>
 
@@ -164,7 +184,7 @@ async function submitForm(){
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="request in factory" :key="factory.id_request">
+                <tr v-for="request in factory" :key="request.id_request">
                     <td>{{ request.id_request }}</td>
                     <td>{{ request.id_set }}</td>
                     <td>{{ request.quantity }}</td>

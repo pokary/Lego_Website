@@ -289,6 +289,33 @@ app.get('/api/factory-requests/:id', async (req, res) => {
 })
 
 
+// Post in factory
+app.post('/api/factory-requests', async (req, res) => {
+  const { id_set, quantity } = req.body
+
+  if (!id_set || !quantity) {
+    return res.status(400).json({ error: 'id_set et quantity sont requis.' })
+  }
+
+  try {
+    const [result] = await pool.query(
+      'INSERT INTO factoryRequests (id_set, quantity, status) VALUES (?, ?, ?)',
+      [id_set, quantity, 'Pending']
+    )
+
+    res.status(201).json({
+      id_request: result.insertId,
+      id_set,
+      quantity,
+      status: 'Pending'
+    })
+  } catch (err) {
+    console.error('Erreur lors de la création de la demande usine :', err)
+    res.status(500).json({ error: 'Server error while creating factory request' })
+  }
+})
+
+
 // Start the server
 app.listen(3000, () => {
   console.log('Lego API server running at http://127.0.0.1:3000')
