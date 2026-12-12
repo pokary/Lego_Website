@@ -35,7 +35,7 @@
             <p><strong>Description :</strong> {{notesPreview}}</p>
             <p v-if="isOnStock"><strong>In stock :</strong> {{legos.lego.quantity}}</p>
             <p v-else style="color: red;"><strong>Out of stock</strong></p>
-            <button v-if="isOnStock">Order Now</button>
+           <router-link class="button" to="/command/:id">Command now</router-link>
         </div>
     </div>
 </template>
@@ -86,8 +86,31 @@
     transform: translateY(-5px);
 }
 
-button:hover{
+.button:hover{
     background-color: #0056b3;
     color: white;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; 
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(5, 84, 174, 0.25);
+    height: auto;     
+    min-height: 45px;  
+    width: fit-content; 
+    margin: 30px; 
+    padding: 0.6rem 1.8rem;
+    font-size: 16px;
+    text-decoration: none; 
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+    color:rgb(0, 0, 0);
+    border-radius: 999px;
 }
 </style>

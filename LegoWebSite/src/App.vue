@@ -5,7 +5,6 @@ import signUp from './components/signUp.vue'
 import Store from '../src/components/Store.vue'
 import Command from '../src/components/Command.vue'
 import Help from '../src/components/Help.vue'
-import { insiders } from './AccountBDD.js'
 import { useRouter, useRoute } from 'vue-router' 
 const router = useRouter()
 const route = useRoute()

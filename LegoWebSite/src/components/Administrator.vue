@@ -76,8 +76,17 @@ async function shipped(orderId) {
     }
 }
 
-function submitForm(){ 
-    // création d'une ligne dans la base de donnée des commandes de la factory
+async function submitForm(){ 
+    try {
+        await fetch('http://localhost:3000/api/factory', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ legoId: legoId })
+        });
+        console.log(`Demande envoyée à l'usine pour le Lego ${legoId}`);
+    } catch (error) {
+        console.error("Erreur lors de l'envoi à l'usine :", error);
+    }
 
 }
 

@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-import { insiders } from '../AccountBDD'
 const message = ref('')
 
 const emit = defineEmits(['emitID'])
