@@ -9,12 +9,9 @@ import { useRouter, useRoute } from 'vue-router'
 const router = useRouter()
 const route = useRoute()
 
-
-
-
-
 const userid = ref(-1)
 const choice = ref('')
+const choixCommande = ref(null)
 const userName = ref('')
 const userLastName = ref('')
 const userEmail = ref('')
@@ -76,8 +73,6 @@ function admin(){
 
 }
 
-
-
 // Si on arrive sur /command ou /admin sans être connecté, retour à l'accueil
 watch(() => route.path, (newPath) => {
   if (userid.value === -1 && (newPath === '/command' || newPath.startsWith('/admin'))) {
@@ -125,13 +120,9 @@ watch(() => route.path, (newPath) => {
             <p id="account_points">You have cumulate {{userInsiderPoints}} insiders points</p>
         </div>
 
-
-
-
-
         <router-view :userid="userid"></router-view>
 
-        <Store v-if="choice === ''"/>
+        <Store v-if="choice === ''" @commandClick="choixCommande = $event; choice = 'command'"/>
 
     </main>
 </template>

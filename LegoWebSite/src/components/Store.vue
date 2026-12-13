@@ -4,6 +4,7 @@
     import ThemeFilter from '../components/ThemeFilter.vue'
     
 
+    const emit = defineEmits(['commandClick'])
     // To compute the length 
     const legoAvailable = ref([])
     const isLoading = ref(true)
@@ -61,6 +62,7 @@
         v-for="legoAvailable in filteredLegos" 
         :key="legoAvailable.id" 
         :lego="legoAvailable" 
+        @command="emit('commandClick', $event)"
       />
     </div>
 

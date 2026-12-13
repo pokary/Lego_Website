@@ -30,3 +30,5 @@ Requete de chargement des données (Node.js)
 ->Action de commander
 ->fonction associée à stock system  
 ->modifié checkStock 
+
+-> faire un bouton au type "delivered" de la factory qui incrémente la bdd de lego pour dire que le set est arrivé qu magasin et en supprimmant la commande de la bdd de la factory. 

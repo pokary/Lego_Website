@@ -109,9 +109,23 @@ async function submitForm() {
     }
 }
 
+async function receiveCommand(IdRequest) {
+    try {
+        const response = await fetch(`http://localhost:3000/api/factory-requests/${IdRequest}`, {
+            method: 'DELETE'
+        })
+
+        if (response.ok) {
+            // On retire la ligne de l'affichage sans recharger la page
+            factory.value = factory.value.filter(req => req.id_request !== IdRequest)
+            console.log("Command ok")
+        }
+    } catch (error) {
+        console.error("Erreur :", error)
+    }
 
 
-
+}
 
 </script>
 <template>
@@ -179,8 +193,8 @@ async function submitForm() {
                     <th>Request ID</th>
                     <th>Lego ID</th>
                     <th>Quantity</th>
-                    <th>Status</th>
                     <th>Set name</th>
+                    <th>Status</th>                    
                 </tr>
             </thead>
             <tbody>
@@ -188,8 +202,11 @@ async function submitForm() {
                     <td>{{ request.id_request }}</td>
                     <td>{{ request.id_set }}</td>
                     <td>{{ request.quantity }}</td>
-                    <td>{{ request.status }}</td>
                     <td> {{ request.set_name }}</td>
+                    <td v-if="request.status == 'Delivered'"> 
+                        {{ request.status }} <button @click="receiveCommand(request.id_request)"> Command received at the store </button>
+                    </td>
+                    <td v-else>{{ request.status }}</td>
                 </tr>
             </tbody>
 

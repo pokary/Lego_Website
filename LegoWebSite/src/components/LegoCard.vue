@@ -1,5 +1,5 @@
 <script setup>
-    import { computed } from 'vue'
+    import { computed, defineEmits } from 'vue'
 
     const legos =  defineProps({
         lego: {
@@ -7,6 +7,8 @@
         required: true
         }
     })
+
+    const emit = defineEmits(['command'])
 
     // Function to cut at 100 characters
     const notesPreview = computed(() => {
@@ -35,7 +37,7 @@
             <p><strong>Description :</strong> {{notesPreview}}</p>
             <p v-if="isOnStock"><strong>In stock :</strong> {{legos.lego.quantity}}</p>
             <p v-else style="color: red;"><strong>Out of stock</strong></p>
-           <router-link class="button" to="/command/:id">Command now</router-link>
+           <router-link class="button" :to="`/command/${legos.lego.id}`" @click="emit('command', legos.lego.id)">Command now</router-link>
         </div>
     </div>
 </template>

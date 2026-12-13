@@ -316,6 +316,33 @@ app.post('/api/factory-requests', async (req, res) => {
 })
 
 
+app.delete('/api/factory-requests/:id', async (req, res) => {
+  const requestId = req.params.id;
+
+  try {
+    // 1. On récupère les infos de la demande AVANT de la supprimer
+    const [rows] = await pool.query('SELECT id_set, quantity FROM factoryRequests WHERE id_request = ?', [requestId]);
+    
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Demande introuvable" });
+    }
+
+    const { id_set, quantity } = rows[0];
+
+    // 2. On ajoute la quantité au stock du magasin
+    await pool.query('UPDATE lego_sets SET quantity = quantity + ? WHERE id = ?', [quantity, id_set]);
+
+    // 3. On supprime la demande de la factory
+    await pool.query('DELETE FROM factoryRequests WHERE id_request = ?', [requestId]);
+
+    res.status(200).json({ message: "Commande reçue et stock mis à jour !" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
+});
+
+
 // Start the server
 app.listen(3000, () => {
   console.log('Lego API server running at http://127.0.0.1:3000')
