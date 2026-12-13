@@ -68,6 +68,7 @@ async function cancel(orderId) {
                     <th>Lego ID</th>
                     <th>set</th>
                     <th>Quantity</th>
+                    <th>Adress</th>
                     <th>Status</th>
                     <th>Total Price</th>
                 </tr>
@@ -78,6 +79,7 @@ async function cancel(orderId) {
                     <td>{{ order.id_set }}</td>
                     <td>{{ order.set_name }}</td>
                     <td>{{ order.quantity }}</td>
+                    <td>{{ order.adress }}</td>
                     <td>{{ order.status }}</td>
                     <td>{{ (order.set_price * order.quantity).toFixed(2) }}
                         <button @click="cancel(order.id_order)" v-if="order.status === 'Pending'">Cancel</button>

@@ -185,6 +185,7 @@ app.get('/api/orders/user/:userId', async (req, res) => {
          orders.id_set,
          orders.quantity,
          orders.status,
+         orders.adress,
          lego_sets.name AS set_name,
          lego_sets.price AS set_price
        FROM orders

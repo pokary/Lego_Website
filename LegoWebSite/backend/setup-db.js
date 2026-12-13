@@ -58,6 +58,7 @@ async function setup() {
       id_user INT NOT NULL,
       quantity INT NOT NULL,
       status ENUM('Pending', 'Shipped', 'Delivered', 'Cancelled', 'Ready for Shipment') NOT NULL DEFAULT 'Pending',
+      adress VARCHAR(255) NOT NULL,
       FOREIGN KEY (id_set) REFERENCES lego_sets(id),
       FOREIGN KEY (id_user) REFERENCES insiders(id)
     )
@@ -104,22 +105,22 @@ async function setup() {
   const [orders] = await connection.query('SELECT COUNT(*) AS count FROM orders')
   if (orders[0].count === 0) {
     await connection.query(
-      'INSERT INTO orders ( id_set, id_user, quantity, status) VALUES ?',
+      'INSERT INTO orders ( id_set, id_user, quantity, status, adress) VALUES ?',
       [[
-        [1, 1, 1, 'Delivered'],
-        [2, 1, 2, 'Shipped'],
-        [1, 1, 1, 'Ready for Shipment'],
-        [2, 1, 3, 'Pending'],
-        [2, 1, 1, 'Cancelled'],
+        [1, 1, 1, 'Delivered', 'adress1'],
+        [2, 1, 2, 'Shipped', 'adress1'],
+        [1, 1, 1, 'Ready for Shipment', 'adress1'],
+        [2, 1, 3, 'Pending', 'adress1'],
+        [2, 1, 1, 'Cancelled', 'adress1'],
 
 
 
 
-        [1, 2, 2, 'Shipped'],
-        [2, 2, 1, 'Delivered'],
-        [1, 2, 1, 'Ready for Shipment'],
-        [2, 2, 4, 'Ready for Shipment'],
-        [1, 2, 1, 'Pending']
+        [1, 2, 2, 'Shipped', 'adress2'],
+        [2, 2, 1, 'Delivered', 'adress2'],
+        [1, 2, 1, 'Ready for Shipment', 'adress2'],
+        [2, 2, 4, 'Ready for Shipment', 'adress2'],
+        [1, 2, 1, 'Pending', 'adress2']
       ]]
     )
   }
