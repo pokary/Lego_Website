@@ -238,7 +238,32 @@ app.delete('/api/orders/:id', async (req, res) => {
 })
 
 
+app.post('/api/orders', async (req, res) => {
+  const { id_set, id_user, quantity, adress } = req.body
 
+  if (!id_set || !id_user || !quantity || !adress) {
+    return res.status(400).json({ error: 'All fields are required.' })
+  }
+
+  try {
+    const [result] = await pool.query(
+      'INSERT INTO orders (id_set, id_user, quantity, adress) VALUES (?, ?, ?, ?)',
+      [id_set, id_user, quantity, adress]
+    )
+
+    res.status(201).json({
+      id_order: result.insertId,
+      id_set,
+      id_user,
+      quantity,
+      status: 'Pending',
+      adress
+    })
+  } catch (err) {
+    console.error('Error creating order:', err)
+    res.status(500).json({ error: 'Server error while creating order' })
+  }
+})
 
 
   // ================= FACTORY REQUESTS ROUTES =================
