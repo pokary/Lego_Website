@@ -1,43 +1,55 @@
 <script setup>
     import { computed, defineEmits } from 'vue'
 
-    const legos =  defineProps({
+    const props =  defineProps({
         lego: {
-        type: Object,
-        required: true
-        }
+            type: Object,
+            required: true
+        },
+        userId: Number,
     })
+
+
 
     const emit = defineEmits(['command'])
 
     // Function to cut at 100 characters
     const notesPreview = computed(() => {
-        if (!legos.lego.description) return "No description available."
-        if (legos.lego.description.length > 100) {
-        return legos.lego.description.substring(0, 100) + "..."
+        if (!props.lego.description) return "No description available."
+        if (props.lego.description.length > 100) {
+        return props.lego.description.substring(0, 100) + "..."
         }
-        return legos.lego.description
+        return props.lego.description
     })
 
     const isOnStock = computed(() => {
-        return legos.lego.quantity > 0
+        return props.lego.quantity > 0
     })
+
+
+    console.log('from LegoCard.vue')
+    console.log('lego id:', props.lego.id)
+    console.log('user id:', props.userId)
 </script>
 
 
 <template>
     <div class="lego-card">
         <div class="lego-card-header">
-            <span class="direction"> {{legos.lego.theme}}</span>
-            <h2> {{legos.lego.name}} </h2>
+            <span class="direction"> {{props.lego.theme}}</span>
+            <h2> {{props.lego.name}} </h2>
         </div>
         <div class="lego-card-body">
-            <p><strong>Price :</strong> {{legos.lego.price?.toFixed(2)}} €</p>
-            <p><strong>Number of pieces :</strong> {{legos.lego.nbPieces}}</p>
+            <p><strong>Price :</strong> {{props.lego.price?.toFixed(2)}} €</p>
+            <p><strong>Number of pieces :</strong> {{props.lego.nbPieces}}</p>
             <p><strong>Description :</strong> {{notesPreview}}</p>
-            <p v-if="isOnStock"><strong>In stock :</strong> {{legos.lego.quantity}}</p>
+            <p v-if="isOnStock"><strong>In stock :</strong> {{props.lego.quantity}}</p>
             <p v-else style="color: red;"><strong>Out of stock</strong></p>
-           <router-link class="button" :to="`/command/${legos.lego.id}`" @click="emit('command', legos.lego.id)">Command now</router-link>
+           <router-link 
+    class="button" 
+    :to="{ path: `/command/${props.lego.id}`, query: { productId: props.lego.id, userId: props.userId } }" 
+    @click="emit('command', props.lego.id)">
+    Command now</router-link>
         </div>
     </div>
 </template>

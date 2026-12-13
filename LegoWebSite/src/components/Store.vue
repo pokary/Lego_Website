@@ -3,6 +3,12 @@
     import LegoCard from '../components/LegoCard.vue'
     import ThemeFilter from '../components/ThemeFilter.vue'
     
+    const props = defineProps({
+        userId: {
+            type: Number,
+            required: true
+        }
+    })
 
     const emit = defineEmits(['commandClick'])
     // To compute the length 
@@ -36,6 +42,12 @@
     }
     return legoAvailable.value.filter(lego => lego.theme === currentTheme.value)
     })
+
+
+
+    console.log('from Store.vue')
+    console.log('user id:', props.userId)
+
 </script>
 
 <template>
@@ -62,6 +74,7 @@
         v-for="legoAvailable in filteredLegos" 
         :key="legoAvailable.id" 
         :lego="legoAvailable" 
+        :userId="props.userId"
         @command="emit('commandClick', $event)"
       />
     </div>

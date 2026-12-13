@@ -1,12 +1,16 @@
 <script setup>
     import { ref, computed, watch, onMounted } from 'vue'
+    import { useRoute } from 'vue-router'
+const route = useRoute()
 
-    const props = defineProps({
-        userid: {
-        type: Number,
-        required: true
-        }
-    })
+const productId = Number(route.query.productId) // ou Number(route.params.id)
+const userId = Number(route.query.userId)
+
+
+console.log('from Command_set.vue')
+console.log('productId:', productId)
+console.log('userId:', userId)
+
 
 
     const orders = ref([])
@@ -15,8 +19,10 @@
 </script>
 
 <template>
-    <div v-if="props.userid === -1" class="warning-box">
-        <h2>⚠️ You are not Log in !</h2>
+
+    <div>lego id : {{ productId }}   user : {{ userId }}    </div>
+    <div v-if="userId === -1" class="warning-box">
+        <h2>⚠️ You are not logged in !</h2>
         <p>You have to be connected to command a lego set. </p>
   </div>
   <div v-else>

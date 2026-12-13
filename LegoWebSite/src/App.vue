@@ -43,6 +43,9 @@ watch(userid, async (newId) => {
   } catch (err) {
     console.error('Erreur lors de la récupération du compte :', err)
   }
+
+
+  router.push('/') // Redirige vers la page d'accueil après la connexion
 })
 
 
@@ -122,7 +125,7 @@ watch(() => route.path, (newPath) => {
 
         <router-view :userid="userid"></router-view>
 
-        <Store v-if="choice === ''" @commandClick="choixCommande = $event; choice = 'command'"/>
+        <Store v-if="choice === ''" :userId="userid" @commandClick="choixCommande = $event; choice = 'command'"/>
 
     </main>
 </template>
