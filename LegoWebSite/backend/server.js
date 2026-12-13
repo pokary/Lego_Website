@@ -24,6 +24,31 @@ const pool = mysql.createPool({
 })
 
 // ================= INSIDERS ROUTES (ACCOUNTS) =================
+//adding insiders points
+
+app.put('/api/insiders/:id/points', async (req, res) => {
+  const { points } = req.body
+
+  if (typeof points !== 'number' || points <= 0) {
+    return res.status(400).json({ error: 'Invalid points value' })
+  }
+
+  try {
+    const [result] = await pool.query(
+      'UPDATE insiders SET insiderPoints = COALESCE(insiderPoints, 0) + ? WHERE id = ?',
+      [points, req.params.id]
+    )
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Account not found' })
+    }
+
+    res.status(200).json({ id: Number(req.params.id), addedPoints: points })
+  } catch (err) {
+    console.error('Error updating insider points:', err)
+    res.status(500).json({ error: 'Server error while updating points' })
+  }
+})
 
 // Get all Insider accounts (excluding passwords)
 app.get('/api/insiders', async (req, res) => {
@@ -246,9 +271,22 @@ app.post('/api/orders', async (req, res) => {
   }
 
   try {
+    const [sets] = await pool.query('SELECT price, quantity FROM lego_sets WHERE id = ?', [id_set])
+    if (sets.length === 0) return res.status(404).json({ error: 'Lego set not found' })
+    if (sets[0].quantity < quantity) return res.status(400).json({ error: 'Not enough stock available' })
+
+    const earnedPoints = Math.round(Number(sets[0].price) * quantity * 7.5)
+
     const [result] = await pool.query(
       'INSERT INTO orders (id_set, id_user, quantity, adress) VALUES (?, ?, ?, ?)',
       [id_set, id_user, quantity, adress]
+    )
+
+    await pool.query('UPDATE lego_sets SET quantity = quantity - ? WHERE id = ?', [quantity, id_set])
+
+    await pool.query(
+      'UPDATE insiders SET insiderPoints = insiderPoints + ? WHERE id = ?',
+      [earnedPoints, id_user]
     )
 
     res.status(201).json({
@@ -257,7 +295,8 @@ app.post('/api/orders', async (req, res) => {
       id_user,
       quantity,
       status: 'Pending',
-      adress
+      adress,
+      earnedPoints
     })
   } catch (err) {
     console.error('Error creating order:', err)

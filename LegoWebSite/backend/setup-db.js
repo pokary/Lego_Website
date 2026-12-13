@@ -16,10 +16,11 @@ async function setup() {
   
 
 
-
-  await connection.query('DROP TABLE IF EXISTS orders')
-  await connection.query('DROP TABLE IF EXISTS insiders')
-  await connection.query('DROP TABLE IF EXISTS factoryRequests')
+  
+await connection.query('DROP TABLE IF EXISTS orders')
+await connection.query('DROP TABLE IF EXISTS factoryRequests')
+await connection.query('DROP TABLE IF EXISTS insiders')
+await connection.query('DROP TABLE IF EXISTS lego_sets')
 
 
 
