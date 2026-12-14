@@ -1,34 +1,63 @@
-# Lego_Website
-Projet Web - UML : Code lego website 
+# Lego Website
+
+A full-stack web application for managing a Lego store, including user accounts, orders, stock management, and factory restock requests.
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) (v16 or higher recommended)
+- MySQL Server
+- npm (comes with Node.js)
+
+## Installation
+
+### 1. Backend Setup
+
+1. Navigate to the `backend` folder:
+   ```bash
+   cd backend
+2. Install the dependencies:
+    npm install
+3. Create your environment file:
+
+    Copy .env.example to .env
+
+    Fill in your MySQL credentials in the .env file:
+        DB_HOST=127.0.0.1
+        DB_PORT=3306
+        DB_USER=root
+        DB_PASSWORD=your_password_here
+4. Initialize the database (creates tables and inserts test data):
+    node setup-db.js
+5. Start the backend server:
+    node server.js
+
+### 2.Frontend Setup
+
+1. Open a new terminal and go to the project root.
+2. Install the dependencies: 
+    npm install 
+3. Start the development server: 
+    npm run dev
+The application will be available at http://localhost:5173
+
+Test accounts : 
+
+Admin	marie.smith@example.com	password456	
+Customer	alex.doe@example.com	password123
 
 
+### Features 
 
-Interface utilisateur et Administrateur (HTML + CSS)
+User authentication (Sign Up / Log In)
 
--> Interface de connexion 
-    -> Calque sur Roblox
--> Interface de recherche du lego 
-    -> Faire un filtre par thème
-    -> Faire l'organisation 
--> Interface de commande 
+Role-based access (Customer / Admin)
 
--> Interface de livraison 
+Product catalog with theme filtering
 
-Stock system (Javascript)
--> Fonction verification du stock
--> Fonction commande de stock 
+Order placement
 
-Base de donnée (SQL) (à changer avec JSON)
--> Gestion de la base de donnée des utilisateurs (administrateur/clients)
--> Gestion de la base de donnée du stock 
+Stock verification and automatic factory restock requests
 
-Requete de chargement des données (Node.js)
+Admin dashboard: manage deliveries, update order statuses, request extra stock
 
-
-
-
-->Action de commander
-->fonction associée à stock system  
-->modifié checkStock 
-
--> faire un bouton au type "delivered" de la factory qui incrémente la bdd de lego pour dire que le set est arrivé qu magasin et en supprimmant la commande de la bdd de la factory. 
+Simulated time progression for deliveries
