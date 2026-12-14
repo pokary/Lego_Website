@@ -1,16 +1,18 @@
 <script setup>
 
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { checkStock } from '../components/StockSystem.js'
 
 
 const deliveries = ref([])
 const isLoading = ref(true)
 const factory = ref([])
+const legoAvailable = ref([])
 
 const newLegoId = ref('')
 const newQuantity = ref('')
 const formMessage = ref('')
+let simulationInterval = null;
 
 async function fetchFactoryRequests() {
     try {
@@ -34,8 +36,19 @@ async function fetchDeliveries() {
     }
 }
 
+async function fetchSets () {
+    try {
+        const response = await fetch('http://localhost:3000/api/sets')
+        if (response.ok) {
+            legoAvailable.value = await response.json()
+        }
+    } catch (error) {
+        console.error("Erreur de chargement des sets legos", error)
+    }
+}
+
 onMounted(async () => {
-    await Promise.all([fetchFactoryRequests(), fetchDeliveries()])
+    await Promise.all([fetchFactoryRequests(), fetchDeliveries(), fetchSets()])
     isLoading.value = false
 })
 
@@ -124,8 +137,65 @@ async function receiveCommand(IdRequest) {
         console.error("Erreur :", error)
     }
 
-
 }
+
+    async function verifierStock(legoId) {
+    return await checkStock(legoId, legoAvailable.value)
+}
+
+    onMounted(() => {
+    // Simulation of the time
+    simulationInterval = setInterval(async () => {
+        await avancerLesCommandes();
+    }, 15000);
+})
+
+onUnmounted(() => {
+    // Stop the timer when the page is not loaded
+    clearInterval(simulationInterval);
+})
+
+async function avancerLesCommandes() {
+
+    // 2. On cherche une commande à faire avancer
+    for (const order of deliveries.value) {
+        if (order.status === 'Pending') {
+            // Pending -> Ready for Shipment
+            await updateOrderStatus(order.id_order, 'Ready for Shipment');
+            break; 
+        } else if (order.status === 'Shipped') {
+            // Shipped -> Delivered
+            await updateOrderStatus(order.id_order, 'Delivered');
+            break;
+        }
+    }
+}
+
+
+    async function updateOrderStatus(orderId, newStatus) {
+    try {
+        const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: newStatus })
+        });
+
+        if (response.ok) {
+            console.log(`Commande ${orderId} passée au statut : ${newStatus}`);
+            
+            // update without refresh
+            deliveries.value = deliveries.value.map(delivery => {
+                if (delivery.id_order === orderId) {
+                    return { ...delivery, status: newStatus };
+                }
+                return delivery; 
+            });
+        }
+    } catch (error) {
+        console.error("Erreur lors de la mise à jour :", error);
+    }
+}
+
 
 </script>
 <template>
@@ -152,7 +222,7 @@ async function receiveCommand(IdRequest) {
                     <td v-if="delivery.status == 'Ready for Shipment'">
                         {{ delivery.status }}
                         <button @click="shipped(delivery.id_order)" > Shipment </button> 
-                        <p v-if="checkStock(delivery.id_set)" id="low-stock">The stock for this Lego set is low ! Request for stock system sent.</p>
+                        <p v-if="!verifierStock(delivery.id_set)" id="low-stock">The stock for this Lego set is low ! Request for stock system sent.</p>
                     </td>
                     <td v-else-if ="delivery.status == 'Cancelled'">
                         {{ delivery.status }} <button @click="deleteOrder(delivery.id_order)" > Delete </button>

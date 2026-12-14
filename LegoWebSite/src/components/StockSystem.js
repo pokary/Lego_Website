@@ -1,28 +1,12 @@
-import { ref, onMounted } from 'vue'
+export async function checkStock(legoId, legos) {
+    if (!legos || !Array.isArray(legos)) return false;
 
-const legoAvailable = ref([])
-    const isLoading = ref(true)
-
-    onMounted(async () => {
-        try {
-            const response = await fetch('http://localhost:3000/api/sets')
-            const data = await response.json()
-            legoAvailable.value = data // On remplit notre ref
-            
-        } catch (error) {
-            console.error("Erreur de chargement :", error)
-        } finally {
-            isLoading.value = false
-        }
-
-    })
-
-export async function checkStock(legoId, legoAvailable) {
-    const lego = legoAvailable.find(l => l.id === legoId);
+    const lego = legos.find(l => l.id === legoId);
     
     if (!lego) return false;
 
-    if (lego.stock > 0) {
+    
+    if (lego.quantity > 0) { //  
         return true;
     }
 
@@ -39,5 +23,3 @@ export async function checkStock(legoId, legoAvailable) {
 
     return false;
 }
-
-

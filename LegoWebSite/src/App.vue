@@ -1,5 +1,5 @@
 <script setup>
-import{ ref, watch } from 'vue'
+import{ ref, watch, onMounted, onUnmounted } from 'vue'
 import signIn from './components/signIn.vue'
 import signUp from './components/signUp.vue'
 import Store from '../src/components/Store.vue'
@@ -70,10 +70,6 @@ function reset(){
   userid.value = -1
   console.log('userid reset to -1')
   router.push('/') // Redirige vers la page d'accueil après la déconnexion
-}
-
-function admin(){
-
 }
 
 // Si on arrive sur /command ou /admin sans être connecté, retour à l'accueil
