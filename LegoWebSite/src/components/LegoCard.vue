@@ -26,10 +26,6 @@
         return props.lego.quantity > 0
     })
 
-
-    console.log('from LegoCard.vue')
-    console.log('lego id:', props.lego.id)
-    console.log('user id:', props.userId)
 </script>
 
 

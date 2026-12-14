@@ -184,10 +184,9 @@ app.put('/api/sets/:id', async (req, res) => {
   }
 })
 
-
-
 //================== ORDERS ROUTES =================
 
+//Get all orders 
 app.get('/api/orders', async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT * FROM orders ORDER BY id_order ASC')
@@ -197,8 +196,7 @@ app.get('/api/orders', async (req, res) => {
   }
 })
 
-
-
+//Get an order by the userID of the client who made the order
 app.get('/api/orders/user/:userId', async (req, res) => {
   const { userId } = req.params
 
@@ -230,7 +228,7 @@ app.get('/api/orders/user/:userId', async (req, res) => {
   }
 })
 
-
+//Change the status of an order by searching with it id 
 app.put('/api/orders/:id', async (req, res) => {
   const { status } = req.body
   try {
@@ -247,6 +245,7 @@ app.put('/api/orders/:id', async (req, res) => {
   }
 })
 
+//Delete an order with it id 
 app.delete('/api/orders/:id', async (req, res) => {
   try {
     const [result] = await pool.query(
@@ -262,7 +261,7 @@ app.delete('/api/orders/:id', async (req, res) => {
   }
 })
 
-
+//Add a order to the database for the order form
 app.post('/api/orders', async (req, res) => {
   const { id_set, id_user, quantity, adress } = req.body
 

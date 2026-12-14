@@ -3,8 +3,6 @@ import { ref } from 'vue'
 const message = ref('')
 
 const emit = defineEmits(['emitID'])
-const emitedValue = ref('')
-
 // Function to handle the form submission
 async function handleSubmit() {
 

@@ -44,10 +44,6 @@
     })
 
 
-
-    console.log('from Store.vue')
-    console.log('user id:', props.userId)
-
 </script>
 
 <template>

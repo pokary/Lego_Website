@@ -3,8 +3,6 @@ import{ ref, watch, onMounted, onUnmounted } from 'vue'
 import signIn from './components/signIn.vue'
 import signUp from './components/signUp.vue'
 import Store from '../src/components/Store.vue'
-import Command from '../src/components/Command.vue'
-import Help from '../src/components/Help.vue'
 import { useRouter, useRoute } from 'vue-router' 
 const router = useRouter()
 const route = useRoute()
@@ -48,23 +46,12 @@ watch(userid, async (newId) => {
   router.push('/') 
 })
 
-
-function upd_IdLog(id){
-  IdLog.value = id
-}
 // Function to handle navigation clicks
 function click(val){
   choice.value = val
   console.log(val)
   console.log('Current ID:', userid.value)
 }
-
-function jsp(val){
-  console.log('login')
-  console.log(val ==='login')
-  return val === 'login'
-}
-
 
 // Function to reset the user state and navigate to the home page
 function reset(){

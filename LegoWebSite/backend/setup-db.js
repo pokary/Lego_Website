@@ -35,7 +35,6 @@ await connection.query('DROP TABLE IF EXISTS lego_sets')
       admin BOOLEAN NOT NULL DEFAULT FALSE
     )
   `)
-
  
   await connection.query(`
     CREATE TABLE IF NOT EXISTS lego_sets (
@@ -48,9 +47,6 @@ await connection.query('DROP TABLE IF EXISTS lego_sets')
       quantity INT NOT NULL DEFAULT 0
     )
   `)
-
-
-
 
   await connection.query(`
     CREATE TABLE IF NOT EXISTS orders (
@@ -75,8 +71,6 @@ await connection.query('DROP TABLE IF EXISTS lego_sets')
       FOREIGN KEY (id_set) REFERENCES lego_sets(id)
     )
   `)
-
-
 
   //=====================Inserting initial data=====================
   const [users] = await connection.query('SELECT COUNT(*) AS count FROM insiders')
@@ -137,9 +131,6 @@ await connection.query('DROP TABLE IF EXISTS lego_sets')
         [2, 1, 3, 'Pending', 'adress1'],
         [2, 1, 1, 'Cancelled', 'adress1'],
 
-
-
-
         [1, 2, 2, 'Shipped', 'adress2'],
         [2, 2, 1, 'Delivered', 'adress2'],
         [1, 2, 1, 'Ready for Shipment', 'adress2'],
@@ -162,13 +153,6 @@ const [requests] = await connection.query('SELECT COUNT(*) AS count FROM factory
       ]]
     )
   }
-
-
-
-
-
-  
-
 
   await connection.end()
 }

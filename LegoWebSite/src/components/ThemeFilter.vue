@@ -14,7 +14,7 @@ const props = defineProps({
 
 const emit = defineEmits(['update:currentTheme'])
 
-const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'Lords of the ring', 'All Legos']
+const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Technic', 'Botanical Collection', 'Lords of the ring', 'Ideas', 'Friends', 'Duplo', 'Ninjago', 'pieces', 'All Legos']
 
 // Function to get the count of legos for a specific theme
 function getCount(theme) {

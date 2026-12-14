@@ -69,7 +69,6 @@ async function handleSubmit() {
 
 <template>
   <div class="command-container">
-    <!-- Détails du set Lego récupéré -->
     <div v-if="lego" class="set-card">
       <div class="set-header">
         <h2>{{ lego.name }}</h2>
@@ -81,13 +80,11 @@ async function handleSubmit() {
       </div>
     </div>
 
-    <!-- Alerte si non connecté -->
     <div v-if="userId === -1" class="warning-box">
       <h2>⚠️ You are not logged in !</h2>
       <p>You have to be connected to command a lego set.</p>
     </div>
 
-    <!-- Formulaire de commande -->
     <div v-else class="form-card">
       <form @submit.prevent="handleSubmit">
         <div class="form-row">

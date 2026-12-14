@@ -4,7 +4,6 @@
 
 
 :root {
-  --lg_red: #cf1e1e;
   --border: rgba(47, 8, 8, 0.683);
 }
 
@@ -68,27 +67,6 @@ header {
   display: flex;
   align-items: center;
   gap: 20px;
-}
-
-#logo {
-  height: 80px; 
-  width: fit-content;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); 
-}
-
-.logo-text h1 {
-  margin: 0;
-  font-size: 32px;
-  letter-spacing: -0.5px; 
-  font-weight: 800;
-  color: #111;
-}
-
-.logo-text p {
-  margin: 0;
-  font-size: 14px;
-  color: #444;
-  font-weight: 500;
 }
 
 .header-nav {

@@ -2,13 +2,6 @@
 import { ref } from 'vue'
 
 const emit = defineEmits(['emitID'])
-const emitedValue = ref('')
-
-
-
-const message = ref('Hello !')
-
-
 const name = ref('')
 const successMessage = ref('')
 
@@ -51,12 +44,6 @@ async function handleSubmit() {
 } catch (err) {
   errorMessage.value = 'Impossible de contacter le serveur.'
 }
-
-
-
-
-
-
 
 }
 

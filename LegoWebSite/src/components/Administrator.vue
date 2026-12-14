@@ -3,7 +3,6 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { checkStock } from '../components/StockSystem.js'
 
-
 const deliveries = ref([])
 const isLoading = ref(true)
 const factory = ref([])
@@ -51,8 +50,8 @@ onMounted(async () => {
     await Promise.all([fetchFactoryRequests(), fetchDeliveries(), fetchSets()])
     isLoading.value = false
 })
-// Function to check stock for a specific Lego set
-async function shipped(orderId) {
+// Function to mark an order as shipped
+    async function shipped(orderId) {
         try {
             const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
                 method: 'PUT',
@@ -129,7 +128,6 @@ async function receiveCommand(IdRequest) {
         })
 
         if (response.ok) {
-            // On retire la ligne de l'affichage sans recharger la page
             factory.value = factory.value.filter(req => req.id_request !== IdRequest)
             console.log("Command ok")
         }
@@ -137,11 +135,11 @@ async function receiveCommand(IdRequest) {
         console.error("Erreur :", error)
     }
 
-}
+    }
 
     async function verifierStock(legoId) {
     return await checkStock(legoId, legoAvailable.value)
-}
+    }
 
     onMounted(() => {
     // Simulation of the time

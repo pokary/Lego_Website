@@ -2,10 +2,6 @@
 import { ref, computed, watch } from 'vue'
 
 const props = defineProps(['userid'])
-const a = computed(() => props.userid * 2)
-
-
-
 const orders = ref([])
 const isLoading = ref(false)
 // Function to fetch orders for a specific user
