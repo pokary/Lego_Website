@@ -14,7 +14,7 @@
     // To compute the length 
     const legoAvailable = ref([])
     const isLoading = ref(true)
-
+//  Fetch the available Lego sets when the component is mounted
     onMounted(async () => {
         try {
             const response = await fetch('http://localhost:3000/api/sets')

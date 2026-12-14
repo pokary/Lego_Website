@@ -12,7 +12,7 @@ const message = ref('Hello !')
 const name = ref('')
 const successMessage = ref('')
 
-
+// Function to handle the form submission
 async function handleSubmit() {
   console.log('ca marche')
 

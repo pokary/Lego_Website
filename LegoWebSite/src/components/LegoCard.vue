@@ -1,6 +1,6 @@
 <script setup>
     import { computed, defineEmits } from 'vue'
-
+// Define the props that the component will receive
     const props =  defineProps({
         lego: {
             type: Object,

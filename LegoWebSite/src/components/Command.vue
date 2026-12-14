@@ -8,7 +8,7 @@ const a = computed(() => props.userid * 2)
 
 const orders = ref([])
 const isLoading = ref(false)
-
+// Function to fetch orders for a specific user
 async function fetchOrders(id) {
   if (!id || id === -1) {
     orders.value = []
@@ -30,12 +30,12 @@ async function fetchOrders(id) {
   }
 }
 
-// Lance fetchOrders immédiatement au chargement ET si userid change
+// Watch for changes in the userid prop and fetch orders accordingly
 watch(() => props.userid, (newId) => {
   fetchOrders(newId)
 }, { immediate: true })
 
-
+// Function to cancel an order
 async function cancel(orderId) {
   try {
     const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {

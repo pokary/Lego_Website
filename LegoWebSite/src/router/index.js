@@ -11,7 +11,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'Home',
-      component: { render:()=>null } // Affiche rien au démarrage dans <router-view />
+      component: { render:()=>null }
     },
     { path: '/command', name: 'Command', component: Command, props: true }, 
     { path: '/help', name: 'SAVpage', component: Help}, 

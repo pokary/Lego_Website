@@ -17,10 +17,10 @@ const userLastName = ref('')
 const userEmail = ref('')
 const userInsiderPoints = ref(0)
 const isAdmin = ref(false)
-
+// Watch for changes in the userid and fetch user details accordingly
 watch(userid, async (newId) => {
   if (newId === -1) {
-    // Si reset/déconnexion, on remet tout à zéro
+    
     userName.value = ''
     userLastName.value = ''
     userEmail.value = ''
@@ -45,14 +45,14 @@ watch(userid, async (newId) => {
   }
 
 
-  router.push('/') // Redirige vers la page d'accueil après la connexion
+  router.push('/') 
 })
 
 
 function upd_IdLog(id){
   IdLog.value = id
 }
-
+// Function to handle navigation clicks
 function click(val){
   choice.value = val
   console.log(val)
@@ -65,14 +65,16 @@ function jsp(val){
   return val === 'login'
 }
 
+
+// Function to reset the user state and navigate to the home page
 function reset(){
   choice.value = ''
   userid.value = -1
   console.log('userid reset to -1')
-  router.push('/') // Redirige vers la page d'accueil après la déconnexion
+  router.push('/') 
 }
 
-// Si on arrive sur /command ou /admin sans être connecté, retour à l'accueil
+
 watch(() => route.path, (newPath) => {
   if (userid.value === -1 && (newPath === '/command' || newPath.startsWith('/admin'))) {
     router.push('/')
@@ -114,10 +116,20 @@ watch(() => route.path, (newPath) => {
             </div>
         </div> 
 
-        <div v-if = "userid!=-1">
-            <p id="account_name">Welcome back {{userName}} {{userLastName}} ! </p>
-            <p id="account_points">You have cumulate {{userInsiderPoints}} insiders points</p>
-        </div>
+        <div v-if="userid !== -1" class="account-banner">
+                  <div class="account-welcome">
+                    <span class="user-avatar">{{ userName.charAt(0) }}{{ userLastName.charAt(0) }}</span>
+                    <div>
+                      <p class="welcome-label">LEGO Insiders Member</p>
+                      <h2 id="account_name">Welcome back, {{ userName }} {{ userLastName }}!</h2>
+                    </div>
+                  </div>
+
+                  <div id="account_points" class="points-badge">
+                    <span class="points-value">{{ userInsiderPoints }}</span>
+                    <span class="points-label">Insiders points</span>
+                  </div>
+                </div>
 
         <router-view :userid="userid"></router-view>
 
@@ -153,13 +165,81 @@ watch(() => route.path, (newPath) => {
     justify-content: center;
   }
 
-  #account_name {
-    font-size: x-large;
-    text-align: left;
+.account-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e0e0e0;
+    border-left: 6px solid #006cb7;
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin: 20px auto;
+    max-width: 1100px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   }
 
-  #account_points {
-    text-align: right;
+  .account-welcome {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #006cb7;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+  }
+
+  .welcome-label {
+    margin: 0 0 2px 0;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #006cb7;
+  }
+
+  #account_name {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #222;
+  }
+
+.points-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    background-color: #ffcf00;
+    color: #111;
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(255, 207, 0, 0.35);
+  }
+
+  .points-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .points-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
   }
 
 </style>

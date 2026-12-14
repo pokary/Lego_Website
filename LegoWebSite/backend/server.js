@@ -307,7 +307,7 @@ app.post('/api/orders', async (req, res) => {
 
   // ================= FACTORY REQUESTS ROUTES =================
 
-// Récupérer toutes les demandes usine (avec le nom du set Lego)
+// Get every factory request (for Factory.vue)
 app.get('/api/factory-requests', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -327,7 +327,7 @@ app.get('/api/factory-requests', async (req, res) => {
   }
 })
 
-// Récupérer UNE demande usine précise par son ID (id_request)
+// Get a specific factory request by its ID (id_request)
 app.get('/api/factory-requests/:id', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -380,12 +380,12 @@ app.post('/api/factory-requests', async (req, res) => {
   }
 })
 
-
+//delete factory request and update stock
 app.delete('/api/factory-requests/:id', async (req, res) => {
   const requestId = req.params.id;
 
   try {
-    // 1. On récupère les infos de la demande AVANT de la supprimer
+
     const [rows] = await pool.query('SELECT id_set, quantity FROM factoryRequests WHERE id_request = ?', [requestId]);
     
     if (rows.length === 0) {
@@ -394,10 +394,10 @@ app.delete('/api/factory-requests/:id', async (req, res) => {
 
     const { id_set, quantity } = rows[0];
 
-    // 2. On ajoute la quantité au stock du magasin
+
     await pool.query('UPDATE lego_sets SET quantity = quantity + ? WHERE id = ?', [quantity, id_set]);
 
-    // 3. On supprime la demande de la factory
+
     await pool.query('DELETE FROM factoryRequests WHERE id_request = ?', [requestId]);
 
     res.status(200).json({ message: "Commande reçue et stock mis à jour !" });

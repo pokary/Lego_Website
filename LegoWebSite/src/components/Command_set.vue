@@ -12,7 +12,7 @@ const lego = ref(null)
 const earnedPoints = ref(0)
 const adress = ref('')
 const formMessage = ref('')
-
+// Fetch the Lego set details when the component is mounted
 onMounted(async () => {
   try {
     const response = await fetch(`http://localhost:3000/api/sets/${productId}`)
@@ -27,7 +27,7 @@ onMounted(async () => {
 })
 
 const price = computed(() => quantity.value * (lego.value?.price || 0))
-
+// Function to handle the form submission
 async function handleSubmit() {
   if (!lego.value) return
 

@@ -1,6 +1,6 @@
 <script setup>
     import { ref, nextTick } from 'vue'
-
+// Define the decision tree for the chatbot
     const decisionTree = {
         root: {
             botText: "Hello! How can I assist you today? Please choose an option below.",
@@ -82,11 +82,11 @@
     const messages = ref([
         {sender: 'bot', text: decisionTree.root.botText}
     ]) 
-
+// Initialize the current options to the root options
     const currentOptions = ref(decisionTree.root.options)
-
+// Reference to the chat container for scrolling
     const chatContainer = ref(null)
-
+// Function to handle the selection of an option
     async function selectOption(option) {
         messages.value.push({ sender: 'user', text: option.label })
         currentOptions.value = []
@@ -107,7 +107,7 @@
 
         }, 1000)
     }
-
+// Function to reset the chat to the initial state
     function resetChat() {
         messages.value = [
         { sender: 'bot', text: decisionTree.root.botText }

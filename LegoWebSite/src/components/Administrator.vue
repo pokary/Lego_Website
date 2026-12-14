@@ -13,7 +13,7 @@ const newLegoId = ref('')
 const newQuantity = ref('')
 const formMessage = ref('')
 let simulationInterval = null;
-
+// Function to fetch factory requests
 async function fetchFactoryRequests() {
     try {
         const response = await fetch('http://localhost:3000/api/factory-requests')
@@ -24,7 +24,7 @@ async function fetchFactoryRequests() {
         console.error("Erreur de chargement de la factory:", error)
     }
 }
-
+// Function to fetch deliveries
 async function fetchDeliveries() {
     try {
         const response = await fetch('http://localhost:3000/api/orders')
@@ -35,7 +35,7 @@ async function fetchDeliveries() {
         console.error("Erreur de chargement des commandes:", error)
     }
 }
-
+// Function to fetch available Lego sets
 async function fetchSets () {
     try {
         const response = await fetch('http://localhost:3000/api/sets')
@@ -46,12 +46,12 @@ async function fetchSets () {
         console.error("Erreur de chargement des sets legos", error)
     }
 }
-
+// Call the fetch functions when the component is mounted
 onMounted(async () => {
     await Promise.all([fetchFactoryRequests(), fetchDeliveries(), fetchSets()])
     isLoading.value = false
 })
-
+// Function to check stock for a specific Lego set
 async function shipped(orderId) {
         try {
             const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
@@ -74,7 +74,7 @@ async function shipped(orderId) {
         }
     }
 
-
+// Function to delete an order
     async function deleteOrder(orderId) {
     try {
         const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
@@ -89,7 +89,7 @@ async function shipped(orderId) {
         console.error('Erreur lors de la suppression :', error)
     }
 }
-
+// Function to submit a new factory request
 async function submitForm() {
     formMessage.value = ''
 
@@ -121,7 +121,7 @@ async function submitForm() {
         formMessage.value = 'Erreur de connexion au serveur.'
     }
 }
-
+// Function to receive a factory command and update stock
 async function receiveCommand(IdRequest) {
     try {
         const response = await fetch(`http://localhost:3000/api/factory-requests/${IdRequest}`, {
@@ -149,15 +149,14 @@ async function receiveCommand(IdRequest) {
         await avancerLesCommandes();
     }, 15000);
 })
-
+// Clear the interval when the component is unmounted
 onUnmounted(() => {
     // Stop the timer when the page is not loaded
     clearInterval(simulationInterval);
 })
-
+// Function to advance the status of orders
 async function avancerLesCommandes() {
 
-    // 2. On cherche une commande à faire avancer
     for (const order of deliveries.value) {
         if (order.status === 'Pending') {
             // Pending -> Ready for Shipment
@@ -171,7 +170,7 @@ async function avancerLesCommandes() {
     }
 }
 
-
+// Function to update the status of an order
     async function updateOrderStatus(orderId, newStatus) {
     try {
         const response = await fetch(`http://localhost:3000/api/orders/${orderId}`, {

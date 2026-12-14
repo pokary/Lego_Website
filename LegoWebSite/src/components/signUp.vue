@@ -5,7 +5,7 @@ const message = ref('')
 const emit = defineEmits(['emitID'])
 const emitedValue = ref('')
 
-
+// Function to handle the form submission
 async function handleSubmit() {
 
   message.value = ''
@@ -38,16 +38,6 @@ emit('emitID', data.id)
 } catch (err) {
   message.value = 'Impossible de contacter le serveur.'
 }
-
-
-
-
-
-
-
-
-
-
 
 }
 

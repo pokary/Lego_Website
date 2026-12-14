@@ -16,11 +16,12 @@ const emit = defineEmits(['update:currentTheme'])
 
 const themes = ['Pokemon', 'Star Wars', 'Harry Potter', 'Marvel', 'Disney', 'Lords of the ring', 'All Legos']
 
+// Function to get the count of legos for a specific theme
 function getCount(theme) {
     if (theme === 'All Legos') return props.legos.length
     return props.legos.filter(lego => lego.theme === theme).length
 }
-
+// Function to handle theme selection
 function selectTheme(event) {
     const theme = event.target.value
     emit('update:currentTheme', theme)
@@ -29,7 +30,7 @@ function selectTheme(event) {
 
 <template>
     <div class="filter-bar">
-        <!-- Menu déroulant -->
+        
         <select 
             class="theme-select" 
             :value="currentTheme" 
