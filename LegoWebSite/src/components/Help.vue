@@ -97,7 +97,7 @@
                 messages.value.push({ sender: 'bot', text: responseText.botText })
                 currentOptions.value = responseText.options
             } else {
-                messages.value.push({ sender: 'bot', text: "Désolé, je n'ai pas compris." })
+                messages.value.push({ sender: 'bot', text: "Sorry, I don't understand." })
             }
 
             await nextTick()

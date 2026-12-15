@@ -46,7 +46,7 @@ Admin	marie.smith@example.com	password456
 Customer	alex.doe@example.com	password123
 
 
-### Features 
+## Features 
 
 User authentication (Sign Up / Log In)
 
